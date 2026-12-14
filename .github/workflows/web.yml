@@ -19,16 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-      - run: flutter create --platforms=web --org com.perfoventur --project-name perfoventur .
-      - run: flutter pub get
-      - run: flutter build web --release --base-href /perfoventur-app/
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: build/web
+          path: site
 
   deploy:
     needs: build
