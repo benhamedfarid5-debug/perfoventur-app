@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perfoventur</title>
+<meta name="theme-color" content="#0B2545">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bleu:#0B2545;--bleu2:#13315C;--orange:#F28C28;--fond:#F4F6FA;--texte:#1B2430;--gris:#6B7686;--carte:#fff;--bord:#E3E8EF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--fond);color:var(--texte);-webkit-tap-highlight-color:transparent}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+.barre{position:sticky;top:0;z-index:10;background:var(--bleu);color:#fff;display:flex;align-items:center;gap:12px;padding:14px 16px}
+.barre .retour{width:36px;height:36px;border-radius:50%;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.12);font-size:20px}
+.barre .retour.on{display:flex}
+.logo{font-weight:700;letter-spacing:2px;font-size:18px}
+.logo b{color:var(--orange)}
+.titre-barre{font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entete{background:var(--bleu);color:#fff;padding:8px 16px 26px}
+.entete .n1{color:var(--orange);font-weight:600;font-size:13px}
+.entete h1{font-size:24px;line-height:1.25;margin:6px 0 10px;font-weight:700}
+.entete p{color:#C5D0E0;font-size:13px}
+.recherche{max-width:1100px;margin:-18px auto 0;padding:0 16px;position:relative;z-index:2}
+.recherche input{width:100%;padding:14px 16px 14px 44px;border-radius:14px;border:1px solid var(--bord);font:inherit;font-size:15px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%236B7686' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center;box-shadow:0 4px 14px rgba(11,37,69,.08);outline:none}
+.recherche input:focus{border-color:var(--orange)}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h2{font-size:17px;font-weight:600;margin:6px 0 14px}
+.grille-cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.cat{background:var(--carte);border:1px solid var(--bord);border-radius:16px;padding:18px 14px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:transform .15s,box-shadow .15s}
+.cat:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,37,69,.1)}
+.cat .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.cat .nom{font-weight:600;font-size:15px}
+.cat .nb{color:var(--gris);font-size:12px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.form{background:var(--carte);border:1px solid var(--bord);border-radius:16px;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.form:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,37,69,.1)}
+.form img{width:100%;aspect-ratio:1;object-fit:cover;background:#E9EDF3;display:block}
+.form .t{padding:10px 12px 4px;font-weight:600;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px}
+.form .c{padding:0 12px 12px;font-size:12px;color:var(--gris)}
+.form .c.gratuit{color:#2E7D32;font-weight:600}
+.detail img.couv{width:100%;max-height:360px;object-fit:cover;border-radius:16px;background:#E9EDF3}
+.detail h1{font-size:22px;line-height:1.3;margin:16px 0 6px}
+.badge{display:inline-block;background:#FFF1E3;color:#A6550E;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px}
+.desc{margin:16px 0;line-height:1.7;font-size:14px;color:#334}
+.bloc{background:#fff;border:1px solid var(--bord);border-radius:16px;padding:16px;margin-top:14px}
+.lecon{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--bord);font-size:14px}
+.lecon:last-child{border-bottom:0}
+.lecon .ico{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.lecon.libre .ico{background:#FFF1E3;color:var(--orange)}
+.lecon.bloque{color:var(--gris)}
+.lecon.bloque .ico{background:#EEF1F5}
+.bouton{display:block;width:100%;background:var(--orange);color:#fff;font-weight:600;padding:15px;border-radius:14px;text-align:center;margin-top:16px;font-size:15px}
+.vide,.charge{text-align:center;color:var(--gris);padding:40px 10px}
+.rond{width:34px;height:34px;border:3px solid #D6DEE8;border-top-color:var(--orange);border-radius:50%;margin:0 auto 12px;animation:t 1s linear infinite}
+@keyframes t{to{transform:rotate(360deg)}}
+@media (min-width:700px){.entete{padding:14px 32px 34px}.entete h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header class="barre">
+  <button class="retour" id="retour" aria-label="Retour">←</button>
+  <div id="titreBarre" class="logo">PERFO<b>VENTUR</b></div>
+</header>
+<section class="entete" id="entete">
+  <div class="n1">N°1 en Algérie</div>
+  <h1>Formez-vous. Évoluez.<br>Prenez une longueur d'avance.</h1>
+  <p id="stats">Chargement des formations…</p>
+</section>
+<div class="recherche" id="zoneRecherche"><input id="q" type="search" placeholder="Rechercher une formation…" autocomplete="off"></div>
+<main id="contenu"><div class="charge"><div class="rond"></div>Chargement…</div></main>
+
+<script>
+const API='https://perfoventur.com/wp-json';
+const CATS={
+ 'langues':['Langues','🌍','#E8F1FB'],'bureautique':['Bureautique','📄','#EAF4EE'],'cao-dao':['CAO / DAO','📐','#EEF0FB'],
+ 'developpeme':['Développement','💻','#F2ECFB'],'infographie':['Infographie','🎨','#FBEDF2'],'management':['Management','👥','#FFF3E6'],
+ 'montage-vide':['Montage vidéo','🎬','#FCEBEB'],'productivite':['Productivité','⚡','#FFF8DD'],'reconversio':['Reconversion','🔄','#E6F6F4'],
+ 'securite':['Sécurité','🛡️','#EDF0F3'],'soft-skills':['Soft skills','💬','#FBEDF2'],'vente-mar':['Vente / Marketing','📈','#EAF4EE'],
+ 'comptabilite':['Comptabilité','🧮','#EEF0FB']};
+let TOUTES=[];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dec=s=>{const t=document.createElement('textarea');t.innerHTML=s;return t.value};
+
+async function page(n){const r=await fetch(`${API}/tutor/v1/courses?paged=${n}`);if(!r.ok)throw 0;return (await r.json()).data}
+async function charger(){
+  const p1=await page(1);const pages=[p1];
+  if(p1.total_page>1)pages.push(...await Promise.all([...Array(p1.total_page-1)].map((_,i)=>page(i+2))));
+  const vus=new Set();
+  pages.forEach(p=>p.posts.forEach(f=>{if(vus.has(f.ID))return;vus.add(f.ID);
+    const c=(f.course_category||[])[0]||{};
+    TOUTES.push({id:f.ID,titre:dec(f.post_title),img:f.thumbnail_url,prix:+f.price||0,cat:c.slug||'autres',lien:'https://perfoventur.com/formation/'+f.post_name+'/'});}));
+  TOUTES.sort((a,b)=>a.titre.localeCompare(b.titre,'fr'));
+  $('#stats').textContent=`${TOUTES.length} formations • 100 % en ligne • Attestation à la fin`;
+}
+
+function nomCat(s){return (CATS[s]||[s])[0]}
+function carte(f){return `<button class="form" data-id="${f.id}"><img loading="lazy" src="${esc(f.img)}" alt=""><div class="t">${esc(f.titre)}</div><div class="c ${f.prix?'':'gratuit'}">${f.prix?esc(nomCat(f.cat)):'Gratuit'}</div></button>`}
+
+function barre(titre){
+  const r=$('#retour');
+  if(titre){r.classList.add('on');$('#titreBarre').className='titre-barre';$('#titreBarre').textContent=titre;}
+  else{r.classList.remove('on');$('#titreBarre').className='logo';$('#titreBarre').innerHTML='PERFO<b>VENTUR</b>';}
+  $('#entete').style.display=titre?'none':'';
+  $('#zoneRecherche').style.display=titre?'none':'';
+  window.scrollTo(0,0);
+}
+
+function vueAccueil(){
+  barre('');
+  const q=$('#q').value.trim().toLowerCase();
+  if(q){
+    const r=TOUTES.filter(f=>f.titre.toLowerCase().includes(q));
+    $('#contenu').innerHTML=`<h2>${r.length} résultat${r.length>1?'s':''}</h2>`+(r.length?`<div class="grille">${r.map(carte).join('')}</div>`:'<div class="vide">Aucune formation trouvée.</div>');
+    return;
+  }
+  const n={};TOUTES.forEach(f=>n[f.cat]=(n[f.cat]||0)+1);
+  const liste=Object.keys(n).sort((a,b)=>n[b]-n[a]);
+  $('#contenu').innerHTML='<h2>Choisissez une catégorie</h2><div class="grille-cat">'+liste.map(s=>{const[c0,ic,bg]=CATS[s]||[s,'📚','#EEF1F5'];
+    return `<button class="cat" data-cat="${esc(s)}"><span class="ic" style="background:${bg}">${ic}</span><span class="nom">${esc(c0)}</span><span class="nb">${n[s]} formation${n[s]>1?'s':''}</span></button>`}).join('')+'</div>';
+}
+
+function vueCategorie(s){
+  barre(nomCat(s));
+  const l=TOUTES.filter(f=>f.cat===s);
+  $('#contenu').innerHTML=`<h2>${l.length} formation${l.length>1?'s':''}</h2><div class="grille">${l.map(carte).join('')}</div>`;
+}
+
+async function vueFormation(id){
+  const f=TOUTES.find(x=>x.id==id);if(!f)return go('#/');
+  barre(nomCat(f.cat));
+  $('#contenu').innerHTML=`<div class="detail"><img class="couv" src="${esc(f.img)}" alt=""><h1>${esc(f.titre)}</h1><span class="badge">${esc(nomCat(f.cat))}</span><div class="desc" id="desc"><div class="rond"></div></div>
+  <div class="bloc"><h2>Contenu de la formation</h2>
+   <div class="lecon libre"><span class="ico">▶</span>Vidéos d'introduction — gratuites</div>
+   <div class="lecon bloque"><span class="ico">🔒</span>Toutes les autres leçons — réservées aux membres</div>
+  </div>
+  <a class="bouton" href="${esc(f.lien)}" target="_blank" rel="noopener">Voir la formation</a></div>`;
+  try{const r=await fetch(`${API}/wp/v2/courses/${id}`);const d=await r.json();
+    const tmp=document.createElement('div');tmp.innerHTML=(d.content&&d.content.rendered)||'';
+    $('#desc').textContent=tmp.textContent.trim()||'Description bientôt disponible.';}
+  catch(e){$('#desc').textContent='Description bientôt disponible.';}
+}
+
+function go(h){location.hash=h}
+function router(){
+  const h=location.hash;
+  if(h.startsWith('#/cat/'))vueCategorie(decodeURIComponent(h.slice(6)));
+  else if(h.startsWith('#/f/'))vueFormation(h.slice(4));
+  else vueAccueil();
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-cat]');if(c)return go('#/cat/'+encodeURIComponent(c.dataset.cat));
+  const f=e.target.closest('[data-id]');if(f)return go('#/f/'+f.dataset.id);
+});
+$('#retour').onclick=()=>history.length>1?history.back():go('#/');
+$('#q').addEventListener('input',()=>{if(location.hash&&location.hash!=='#/')go('#/');else vueAccueil()});
+window.addEventListener('hashchange',router);
+
+charger().then(router).catch(()=>{$('#contenu').innerHTML='<div class="vide">Pas de connexion internet.<br><br><button class="bouton" onclick="location.reload()">Réessayer</button></div>';$('#stats').textContent='';});
+</script>
+</body>
+</html>
