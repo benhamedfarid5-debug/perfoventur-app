@@ -257,7 +257,7 @@ function vueCommander(id){
    <label><input type="radio" name="canal" value="whatsapp" checked>WhatsApp</label>
    <label><input type="radio" name="canal" value="sms">SMS</label></div></div>
   <div class="erreur" id="err"></div>
-  <button class="bouton" id="btnValider">Valider la commande</button>`;
+  <button class="bouton" id="btnValider">Commander</button>`;
   const maj=()=>{const dz=$('#c_pays').value==='DZ';$('#zoneDevise').style.display=dz?'none':'';
     const dev=dz?'DZD':$('#c_dev').value;$('#prixAff').textContent=PRIX[dev](f);
     $('#moyens').innerHTML=dz
@@ -277,15 +277,20 @@ function vueCommander(id){
     const canal=document.querySelector('[name=canal]:checked').value;
     const moyen=document.querySelector('[name=moyen]:checked').parentElement.textContent.trim();
     const cmds=commandes();cmds[ref]={ref,formation:f.id,titre:f.titre,devise:dev,prix:PRIX[dev](f),nom:v('nom'),mail:v('mail'),tel:v('tel'),pays:v('pays'),canal,moyen,statut:'en attente',date:Date.now()};ecrire('pv_commandes',cmds);
+    const msg=messageCommande(cmds[ref]);
+    if(canal==='whatsapp')window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+    else location.href='sms:+'+WHATSAPP+'?body='+encodeURIComponent(msg);
     go('#/ref/'+ref);};
 }
+
+function messageCommande(c){return `Bonjour Perfoventur,\nJe souhaite commander la formation : ${c.titre}\nPrix : ${c.prix} (${c.devise})\nPaiement : ${c.moyen}\nRéférence : ${c.ref}\nNom : ${c.nom}\nTéléphone : ${c.tel}\nE-mail : ${c.mail}`}
 
 function vueReference(ref){
   const c=commandes()[ref];if(!c)return go('#/');
   barre('Commande envoyée');
-  const msg=`Bonjour Perfoventur,\nJe souhaite commander la formation : ${c.titre}\nPrix : ${c.prix} (${c.devise})\nPaiement : ${c.moyen}\nRéférence : ${c.ref}\nNom : ${c.nom}\nE-mail : ${c.mail}`;
+  const msg=messageCommande(c);
   $('#contenu').innerHTML=DEMO+`<div class="bloc" style="text-align:center"><h2>Votre référence de commande</h2><div class="ref">${esc(c.ref)}</div>
-   <p style="font-size:14px;color:var(--gris)">Envoyez-nous le message ci-dessous pour finaliser votre commande.</p></div>
+   <p style="font-size:14px;color:var(--gris)">Votre message s'est ouvert dans WhatsApp : appuyez sur Envoyer pour finaliser. S'il ne s'est pas ouvert, utilisez les boutons ci-dessous.</p></div>
    <div class="bloc"><pre style="white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.6" id="msg"></pre>
    <div class="boutons2"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">WhatsApp</a>
    <a class="sms" href="sms:+${WHATSAPP}?body=${encodeURIComponent(msg)}">SMS</a></div>
