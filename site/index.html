@@ -56,6 +56,29 @@ h2{font-size:17px;font-weight:600;margin:6px 0 14px}
 .rond{width:34px;height:34px;border:3px solid #D6DEE8;border-top-color:var(--orange);border-radius:50%;margin:0 auto 12px;animation:t 1s linear infinite}
 @keyframes t{to{transform:rotate(360deg)}}
 @media (min-width:700px){.entete{padding:14px 32px 34px}.entete h1{font-size:30px}}
+body{padding-bottom:70px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bord);display:flex;z-index:20}
+.nav a{flex:1;text-align:center;padding:9px 0 10px;font-size:12px;color:var(--gris);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav a span{font-size:20px;line-height:1}
+.nav a.on{color:var(--orange);font-weight:600}
+.extrait{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--bord);border-radius:12px;margin-bottom:10px;width:100%;text-align:left;background:#fff}
+.extrait .pl{width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.extrait small{display:block;color:var(--gris);font-size:12px}
+.champ{margin-bottom:12px}
+.champ label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.champ input,.champ select{width:100%;padding:12px;border:1px solid var(--bord);border-radius:10px;font:inherit;font-size:14px;background:#fff}
+.choix{display:flex;gap:10px;flex-wrap:wrap}
+.choix label{flex:1;min-width:130px;border:1px solid var(--bord);border-radius:10px;padding:12px;font-size:14px;display:flex;gap:8px;align-items:flex-start;cursor:pointer;background:#fff;font-weight:500}
+.choix input{margin-top:3px}
+.note{background:#FFF8EE;border:1px solid #F6D9B5;border-radius:10px;padding:12px;font-size:13px;line-height:1.6;margin:10px 0}
+.ref{font-size:22px;font-weight:700;letter-spacing:2px;color:var(--bleu);text-align:center;margin:8px 0}
+.boutons2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.boutons2 a,.boutons2 button{padding:13px;border-radius:12px;text-align:center;font-weight:600;color:#fff;text-decoration:none}
+.wa{background:#25D366}.sms{background:var(--bleu)}
+.second{display:block;width:100%;border:1px solid var(--bord);background:#fff;padding:13px;border-radius:12px;margin-top:10px;font-weight:600;text-align:center}
+.code6{letter-spacing:10px;text-align:center;font-size:24px!important;font-weight:700}
+.erreur{color:#C62828;font-size:13px;margin-top:6px}
+.demo{background:#EEF4FF;border:1px solid #C9DAF8;color:#244B8A;border-radius:10px;padding:10px 12px;font-size:12px;margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -70,6 +93,11 @@ h2{font-size:17px;font-weight:600;margin:6px 0 14px}
 </section>
 <div class="recherche" id="zoneRecherche"><input id="q" type="search" placeholder="Rechercher une formation…" autocomplete="off"></div>
 <main id="contenu"><div class="charge"><div class="rond"></div>Chargement…</div></main>
+<nav class="nav">
+  <a href="#/" data-nav="accueil"><span>🏠</span>Accueil</a>
+  <a href="#/mes" data-nav="mes"><span>🎓</span>Mes formations</a>
+  <a href="#/espace" data-nav="espace"><span>👤</span>Mon espace</a>
+</nav>
 
 <script>
 const API='https://perfoventur.com/wp-json';
@@ -132,25 +160,157 @@ async function vueFormation(id){
   const f=TOUTES.find(x=>x.id==id);if(!f)return go('#/');
   barre(nomCat(f.cat));
   $('#contenu').innerHTML=`<div class="detail"><img class="couv" src="${esc(f.img)}" alt=""><h1>${esc(f.titre)}</h1><span class="badge">${esc(nomCat(f.cat))}</span><div class="desc" id="desc"><div class="rond"></div></div>
-  <div class="bloc"><h2>Contenu de la formation</h2>
-   <div class="lecon libre"><span class="ico">▶</span>Vidéos d'introduction — gratuites</div>
-   <div class="lecon bloque"><span class="ico">🔒</span>Toutes les autres leçons — réservées aux membres</div>
+  <div class="bloc"><h2>Extraits gratuits</h2>
+   ${[1,2,3].map(i=>`<button class="extrait" data-extrait="${i}"><span class="pl">▶</span><span><b>Introduction — partie ${i}</b><small>Extrait gratuit</small></span></button>`).join('')}
+   <div id="lecteur"></div>
   </div>
-  <a class="bouton" href="${esc(f.lien)}" target="_blank" rel="noopener">Voir la formation</a></div>`;
+  <div class="bloc"><h2>Formation complète</h2>
+   <div class="lecon ${achetee(f.id)?'libre':'bloque'}"><span class="ico">${achetee(f.id)?'▶':'🔒'}</span>${achetee(f.id)?'Vous avez accès à toutes les leçons':'Toutes les leçons — réservées aux membres'}</div>
+  </div>
+  ${achetee(f.id)
+    ?`<a class="bouton" href="${esc(f.lien)}" target="_blank" rel="noopener">Ouvrir la formation</a>`
+    :(MODE_APP
+      ?`<a class="second" href="#/espace">J'ai un code d'activation</a>`
+      :`<a class="bouton" href="#/commander/${f.id}">Commander</a><a class="second" href="#/espace">J'ai un code d'activation</a>`)}
+  </div>`;
   try{const r=await fetch(`${API}/wp/v2/courses/${id}`);const d=await r.json();
     const tmp=document.createElement('div');tmp.innerHTML=(d.content&&d.content.rendered)||'';
     $('#desc').textContent=tmp.textContent.trim()||'Description bientôt disponible.';}
   catch(e){$('#desc').textContent='Description bientôt disponible.';}
 }
 
+/* ===== Mode application (Play Store) : aucun bouton de paiement ===== */
+const MODE_APP=new URLSearchParams(location.search).has('app')||matchMedia('(display-mode: standalone)').matches;
+const WHATSAPP='213560761999';
+const PRIX={DZD:f=>f.prix?f.prix.toLocaleString('fr-FR')+' DA':'Gratuit',EUR:()=>'Prix à définir',USD:()=>'Prix à définir'};
+
+/* ===== Compte (démonstration, en attente du raccordement au site) ===== */
+const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const compte=()=>lire('pv_compte',null);
+const achats=()=>lire('pv_achats',[]);
+const achetee=id=>achats().includes(+id);
+const commandes=()=>lire('pv_commandes',{});
+const DEMO='<div class="demo">Version de démonstration : le compte, les commandes et les codes seront reliés au site Perfoventur après accord du client.</div>';
+
+function vueEspace(){
+  barre('Mon espace');
+  const c=compte();
+  if(!c){
+    $('#contenu').innerHTML=DEMO+`<div class="bloc"><h2>Connexion</h2>
+      <div class="champ"><label>Numéro de téléphone</label><input id="tel" type="tel" placeholder="0560 00 00 00"></div>
+      <div class="champ"><label>Mot de passe</label><input id="mdp" type="password"></div>
+      <div class="erreur" id="err"></div>
+      <button class="bouton" id="btnCx">Se connecter</button></div>`;
+    $('#btnCx').onclick=()=>{const t=$('#tel').value.trim(),m=$('#mdp').value;
+      if(t.replace(/\D/g,'').length<9){$('#err').textContent='Entrez un numéro de téléphone valide.';return}
+      if(!m){$('#err').textContent='Entrez votre mot de passe.';return}
+      ecrire('pv_compte',{tel:t});vueEspace();};
+    return;
+  }
+  $('#contenu').innerHTML=DEMO+`<div class="bloc"><h2>Activer une formation</h2>
+    <p style="font-size:14px;color:var(--gris);margin-bottom:12px">Entrez le code à 6 chiffres reçu par SMS ou WhatsApp.</p>
+    <div class="champ"><input id="code" class="code6" inputmode="numeric" maxlength="6" placeholder="••••••"></div>
+    <div class="erreur" id="err"></div>
+    <button class="bouton" id="btnCode">Activer</button></div>
+    <div class="bloc"><h2>Mon compte</h2><p style="font-size:14px">Téléphone : <b>${esc(c.tel)}</b></p>
+    <button class="second" id="btnDx">Se déconnecter</button></div>`;
+  $('#code').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);$('#err').textContent=''};
+  $('#btnCode').onclick=()=>{
+    const v=$('#code').value;if(v.length!==6){$('#err').textContent='Le code doit contenir 6 chiffres.';return}
+    const cmds=commandes();const cmd=Object.values(cmds).find(x=>x.code===v);
+    if(!cmd){$('#err').textContent='Code invalide.';return}
+    if(cmd.utilise){$('#err').textContent='Ce code a déjà été utilisé.';return}
+    if(Date.now()>cmd.expire){$('#err').textContent='Ce code a expiré. Contactez Perfoventur.';return}
+    cmd.utilise=true;ecrire('pv_commandes',cmds);
+    const a=achats();if(!a.includes(cmd.formation))a.push(cmd.formation);ecrire('pv_achats',a);
+    go('#/mes');};
+  $('#btnDx').onclick=()=>{localStorage.removeItem('pv_compte');vueEspace();};
+}
+
+function vueMes(){
+  barre('Mes formations');
+  if(!compte()){$('#contenu').innerHTML=`<div class="vide">Connectez-vous pour voir vos formations.<br><a class="bouton" href="#/espace" style="max-width:280px;margin:16px auto 0">Se connecter</a></div>`;return}
+  const l=TOUTES.filter(f=>achetee(f.id));
+  $('#contenu').innerHTML=l.length?`<h2>${l.length} formation${l.length>1?'s':''}</h2><div class="grille">${l.map(carte).join('')}</div>`
+    :`<div class="vide">Vous n'avez pas encore de formation.<br>Après votre achat, entrez votre code dans « Mon espace ».</div>`;
+}
+
+function vueCommander(id){
+  const f=TOUTES.find(x=>x.id==id);if(!f||MODE_APP)return go('#/');
+  barre('Commander');
+  $('#contenu').innerHTML=DEMO+`<div class="bloc" style="display:flex;gap:12px;align-items:center"><img src="${esc(f.img)}" style="width:64px;height:64px;border-radius:10px;object-fit:cover" alt=""><div><b style="font-size:14px">${esc(f.titre)}</b><div style="color:var(--orange);font-weight:700;margin-top:4px" id="prixAff"></div></div></div>
+  <div class="bloc"><h2>Vos informations</h2>
+   <div class="champ"><label>Nom complet</label><input id="c_nom"></div>
+   <div class="champ"><label>E-mail (pour la facture)</label><input id="c_mail" type="email"></div>
+   <div class="champ"><label>Téléphone</label><input id="c_tel" type="tel"></div>
+   <div class="champ"><label>Pays</label><select id="c_pays"><option value="DZ">Algérie</option><option value="FR">France</option><option value="CA">Canada</option><option value="BE">Belgique</option><option value="AUTRE">Autre pays</option></select></div>
+   <div class="champ"><label>Adresse de facturation</label><input id="c_adr"></div>
+   <div class="champ" id="zoneDevise" style="display:none"><label>Devise</label><select id="c_dev"><option>EUR</option><option>USD</option></select></div>
+  </div>
+  <div class="bloc"><h2>Paiement</h2><div class="choix" id="moyens"></div><div id="noteRemise"></div></div>
+  <div class="bloc"><h2>Comment vous contacter ?</h2><div class="choix">
+   <label><input type="radio" name="canal" value="whatsapp" checked>WhatsApp</label>
+   <label><input type="radio" name="canal" value="sms">SMS</label></div></div>
+  <div class="erreur" id="err"></div>
+  <button class="bouton" id="btnValider">Valider la commande</button>`;
+  const maj=()=>{const dz=$('#c_pays').value==='DZ';$('#zoneDevise').style.display=dz?'none':'';
+    const dev=dz?'DZD':$('#c_dev').value;$('#prixAff').textContent=PRIX[dev](f);
+    $('#moyens').innerHTML=dz
+      ?`<label><input type="radio" name="moyen" value="remise" checked>Paiement à la remise du code d'activation</label><label><input type="radio" name="moyen" value="cib">Carte CIB / Edahabia</label>`
+      :`<label><input type="radio" name="moyen" value="virement" checked>Virement bancaire</label><label><input type="radio" name="moyen" value="carte">Carte bancaire internationale</label>`;
+    document.querySelectorAll('[name=moyen]').forEach(r=>r.onchange=note);note();};
+  const note=()=>{const m=(document.querySelector('[name=moyen]:checked')||{}).value;
+    $('#noteRemise').innerHTML=m==='remise'?'<div class="note">Un conseiller vous contactera pour finaliser votre commande. Après confirmation de votre règlement, vous recevrez votre code d\'activation par SMS ou WhatsApp.</div>':'';};
+  $('#c_pays').onchange=maj;$('#c_dev').onchange=maj;maj();
+  $('#btnValider').onclick=()=>{
+    const v=k=>$('#c_'+k).value.trim();
+    if(!v('nom')){$('#err').textContent='Entrez votre nom.';return}
+    if(!/^\S+@\S+\.\S+$/.test(v('mail'))){$('#err').textContent='Entrez une adresse e-mail valide.';return}
+    if(v('tel').replace(/\D/g,'').length<8){$('#err').textContent='Entrez un numéro de téléphone valide.';return}
+    const dz=v('pays')==='DZ',dev=dz?'DZD':v('dev');
+    const ref='PV-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    const canal=document.querySelector('[name=canal]:checked').value;
+    const moyen=document.querySelector('[name=moyen]:checked').parentElement.textContent.trim();
+    const cmds=commandes();cmds[ref]={ref,formation:f.id,titre:f.titre,devise:dev,prix:PRIX[dev](f),nom:v('nom'),mail:v('mail'),tel:v('tel'),pays:v('pays'),canal,moyen,statut:'en attente',date:Date.now()};ecrire('pv_commandes',cmds);
+    go('#/ref/'+ref);};
+}
+
+function vueReference(ref){
+  const c=commandes()[ref];if(!c)return go('#/');
+  barre('Commande envoyée');
+  const msg=`Bonjour Perfoventur,\nJe souhaite commander la formation : ${c.titre}\nPrix : ${c.prix} (${c.devise})\nPaiement : ${c.moyen}\nRéférence : ${c.ref}\nNom : ${c.nom}\nE-mail : ${c.mail}`;
+  $('#contenu').innerHTML=DEMO+`<div class="bloc" style="text-align:center"><h2>Votre référence de commande</h2><div class="ref">${esc(c.ref)}</div>
+   <p style="font-size:14px;color:var(--gris)">Envoyez-nous le message ci-dessous pour finaliser votre commande.</p></div>
+   <div class="bloc"><pre style="white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.6" id="msg"></pre>
+   <div class="boutons2"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">WhatsApp</a>
+   <a class="sms" href="sms:+${WHATSAPP}?body=${encodeURIComponent(msg)}">SMS</a></div>
+   <button class="second" id="btnCopier">Copier le message</button></div>
+   <div class="bloc"><h2>Espace administrateur (démonstration)</h2>
+   <p style="font-size:13px;color:var(--gris);margin-bottom:8px">Sur le vrai site, c'est l'administrateur qui confirme le paiement dans WordPress.</p>
+   <button class="second" id="btnConfirmer">${c.code?'Code : '+c.code:'Confirmer le paiement et créer le code'}</button></div>`;
+  $('#msg').textContent=msg;
+  $('#btnCopier').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('#btnCopier').textContent='Message copié'}catch(e){$('#btnCopier').textContent='Copie impossible'}};
+  $('#btnConfirmer').onclick=()=>{const cmds=commandes();const x=cmds[ref];
+    if(!x.code){x.code=String(Math.floor(100000+Math.random()*900000));x.expire=Date.now()+48*3600e3;x.statut='payée';ecrire('pv_commandes',cmds);}
+    $('#btnConfirmer').textContent='Code : '+x.code+' (valable 48 h, une seule fois)';};
+}
+
 function go(h){location.hash=h}
 function router(){
   const h=location.hash;
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',
+    (a.dataset.nav==='mes'&&h==='#/mes')||(a.dataset.nav==='espace'&&h==='#/espace')||(a.dataset.nav==='accueil'&&!/^#\/(mes|espace)$/.test(h))));
   if(h.startsWith('#/cat/'))vueCategorie(decodeURIComponent(h.slice(6)));
   else if(h.startsWith('#/f/'))vueFormation(h.slice(4));
+  else if(h.startsWith('#/commander/'))vueCommander(h.slice(12));
+  else if(h.startsWith('#/ref/'))vueReference(decodeURIComponent(h.slice(6)));
+  else if(h==='#/mes')vueMes();
+  else if(h==='#/espace')vueEspace();
   else vueAccueil();
 }
 document.addEventListener('click',e=>{
+  const x=e.target.closest('[data-extrait]');if(x){$('#lecteur').innerHTML=`<div class="note">La vidéo « Introduction — partie ${x.dataset.extrait} » sera lue ici dès que les extraits seront branchés sur le site du client.</div>`;return}
   const c=e.target.closest('[data-cat]');if(c)return go('#/cat/'+encodeURIComponent(c.dataset.cat));
   const f=e.target.closest('[data-id]');if(f)return go('#/f/'+f.dataset.id);
 });
