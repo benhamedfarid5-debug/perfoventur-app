@@ -338,11 +338,11 @@ function afficherEnvoi(x){
 function messageCode(x){return `Bonjour ${x.nom},\nVotre paiement pour « ${x.titre} » est confirmé ✅\nRéférence : ${x.ref}\n\nVotre code d'activation : ${x.code}\n(valable 48 heures, une seule fois)\n\nOuvrez votre espace et entrez ce code pour voir vos vidéos :\n${BASE}#/activer/${x.ref}/${x.formation}/${x.expire}/${x.code==='1111'?'c':'n'}\n\nL'équipe Perfoventur`}
 
 function vuePayer(ref,fid,dev){
-  const f=TOUTES.find(x=>x.id==fid);if(!f)return go('#/');
+  const f=TOUTES.find(x=>x.id==fid);
   if(!PRIX[dev])dev='DZD';
   barre('Paiement');
   const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
-  $('#contenu').innerHTML=DEMO+`<div class="bloc" style="display:flex;gap:12px;align-items:center"><img src="${esc(f.img)}" style="width:64px;height:64px;border-radius:10px;object-fit:cover" alt=""><div><b style="font-size:14px">${esc(f.titre)}</b><div style="color:var(--orange);font-weight:700;margin-top:4px">${esc(PRIX[dev](f))}</div><div style="font-size:12px;color:var(--gris)">Référence : ${esc(ref)}</div></div></div>
+  $('#contenu').innerHTML=DEMO+`${f?`<div class="bloc" style="display:flex;gap:12px;align-items:center"><img src="${esc(f.img)}" style="width:64px;height:64px;border-radius:10px;object-fit:cover" alt=""><div><b style="font-size:14px">${esc(f.titre)}</b><div style="color:var(--orange);font-weight:700;margin-top:4px">${esc(PRIX[dev](f))}</div><div style="font-size:12px;color:var(--gris)">Référence : ${esc(ref)}</div></div></div>`:`<div class="bloc" style="text-align:center"><div style="font-size:13px;color:var(--gris)">Votre commande</div><div class="ref">${esc(ref)}</div></div>`}
   <h2 style="margin-top:18px">Choisissez votre moyen de paiement</h2>
   <div class="bloc"><h2>💳 Carte bancaire</h2><p style="font-size:14px;color:var(--gris);line-height:1.6">${dev==='DZD'?'Carte CIB ou Edahabia, paiement sécurisé SATIM.':'Visa ou Mastercard.'}</p><a class="bouton" href="https://perfoventur.com/abonnement-promo/" target="_blank" rel="noopener">Payer par carte</a></div>
   <div class="bloc"><h2>🏦 Virement</h2><p style="font-size:14px;color:var(--gris);line-height:1.6">Un conseiller vous envoie les coordonnées bancaires. Indiquez la référence ${esc(ref)} dans votre virement.</p><a class="second" target="_blank" rel="noopener" href="${wa('Bonjour, je souhaite payer par virement la commande '+ref)}">Recevoir les coordonnées bancaires</a></div>
@@ -351,6 +351,15 @@ function vuePayer(ref,fid,dev){
     bc.onclick=()=>{const n=$('#cashTel').value.trim();if(n.replace(/\D/g,'').length<9){$('#cashErr').textContent='Entrez un numéro de mobile valide.';return}
       window.open(wa(`Bonjour Perfoventur,\nJe choisis le paiement en espèces (à la remise du code) pour la commande ${ref}.\nMon mobile pour recevoir le code par SMS : ${n}`),'_blank');
       bc.textContent='✅ Demande envoyée. Vous recevrez votre code par SMS.';bc.disabled=true;};}
+}
+
+function vuePaiement(){
+  barre('Paiement');
+  $('#contenu').innerHTML=`<div class="bloc"><h2>Payer ma commande</h2><p style="font-size:14px;color:var(--gris);margin-bottom:12px;line-height:1.6">Entrez la référence reçue après votre commande (exemple : PV-261216-G932).</p><div class="champ"><input id="refP" placeholder="PV-000000-XXXX" style="text-transform:uppercase"></div><div class="erreur" id="err"></div><button class="bouton" id="btnRef">Continuer</button></div>`;
+  $('#refP').oninput=()=>$('#err').textContent='';
+  $('#btnRef').onclick=()=>{const r=$('#refP').value.trim().toUpperCase().replace(/\s+/g,'');
+    if(!/^PV-\d{6}-[A-Z0-9]{4}$/.test(r)){$('#err').textContent='Référence invalide. Exemple : PV-261216-G932';return}
+    const c=commandes()[r];go('#/payer/'+r+'/'+(c?c.formation:'')+'/'+(c?c.devise:'DZD'));};
 }
 
 function go(h){location.hash=h}
@@ -366,6 +375,7 @@ function router(){
   else if(h.startsWith('#/payer/')){const[r,fid,dev]=h.slice(8).split('/');vuePayer(decodeURIComponent(r),fid,dev);}
   else if(h.startsWith('#/activer/')){const[r,fid,exp,m]=h.slice(10).split('/');const l=lire('pv_attente',[]);
     if(!l.some(a=>a.ref===r))l.push({ref:r,f:fid,exp,m});ecrire('pv_attente',l);go('#/espace');}
+  else if(h==='#/paiement')vuePaiement();
   else if(h==='#/mes')vueMes();
   else if(h==='#/espace')vueEspace();
   else vueAccueil();
