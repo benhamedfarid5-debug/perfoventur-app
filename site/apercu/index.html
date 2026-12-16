@@ -31,13 +31,13 @@ a{color:inherit;text-decoration:none}
 .entete{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 16px}
 .entete h1{font-size:24px;font-weight:800}
 .entete span{color:var(--gris);font-size:14px}
-.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding-bottom:40px}
+.grille{display:block;padding-bottom:40px}.groupe-categorie{margin:0 0 12px;border:1px solid var(--bord);border-radius:14px;background:var(--carte);overflow:hidden}.entete-categorie{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;list-style:none;cursor:pointer;font-size:19px;font-weight:800;line-height:1.3}.entete-categorie::-webkit-details-marker{display:none}.entete-categorie:after{content:'+';color:var(--orange);font-size:22px;line-height:1}.groupe-categorie[open]>.entete-categorie:after{content:'−'}.compte-categorie{font-size:12px;font-weight:600;color:var(--gris);white-space:nowrap}.grille-categorie{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:0 14px 16px}
 .carte{display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--bord);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s}
 .carte:hover{transform:translateY(-4px);border-color:#33415f}
 .carte img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#1a2540}
 .corps{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .cat{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--orange)}
-.titre{font-size:15px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.titre{font-size:16px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .bas{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:8px}
 .prix{font-weight:800;font-size:16px}.prix del{color:var(--gris);font-weight:500;font-size:13px;margin-left:6px}
 .voir{font-size:13px;font-weight:700;color:var(--orange)}
@@ -60,10 +60,11 @@ a{color:inherit;text-decoration:none}
  .recherche{order:3;flex-basis:100%;max-width:none}
  .menu{order:4;flex-basis:100%;margin:0;overflow-x:auto;scrollbar-width:none}
  .menu::-webkit-scrollbar{display:none}
- .grille{grid-template-columns:repeat(2,1fr);gap:12px}
- .corps{padding:10px 12px 12px}.titre{font-size:13px}.prix{font-size:14px}.voir{display:none}
+ .grille-categorie{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 10px 12px}
+ .corps{padding:10px 12px 12px}.titre{font-size:15px}.prix{font-size:14px}.voir{display:none}
  .entete h1{font-size:20px}
 }
+@media(max-width:520px){.entete-categorie{padding:14px;font-size:18px}.grille-categorie{grid-template-columns:1fr;gap:12px;padding:0 10px 12px}.corps{padding:12px 14px 14px}.titre{font-size:16px}.prix{font-size:16px}}
 </style>
 </head>
 <body>
@@ -100,7 +101,14 @@ function afficher(){
  R=G.filter(function(g){return (!cat||g.cat===cat)&&(!m||g.m.some(function(f){return sans(f.titre).indexOf(m)>=0}))});
  document.getElementById('titre').textContent=m?'Résultats pour « '+q.trim()+' »':(cat?(NOMS[cat]||cat):'Toutes les formations');
  document.getElementById('nb').textContent=R.length+' formation'+(R.length>1?'s':'');
- document.getElementById('grille').innerHTML=R.length?R.map(carte).join(''):'<div class="vide">Aucune formation trouvée.</div>';
+ var groupes={};
+ R.forEach(function(g){if(!groupes[g.cat])groupes[g.cat]=[];groupes[g.cat].push(g)});
+ var ordre=Object.keys(groupes).sort(function(a,b){return groupes[b].length-groupes[a].length||(NOMS[a]||a).localeCompare(NOMS[b]||b)});
+ document.getElementById('grille').innerHTML=ordre.length?ordre.map(function(c,i){
+  var formations=groupes[c];
+  var titre=esc(NOMS[c]||c||'Autres formations');
+  return '<details class="groupe-categorie"'+(i===0?' open':'')+'><summary class="entete-categorie"><span>'+titre+'</span><span class="compte-categorie">'+formations.length+' formation'+(formations.length>1?'s':'')+'</span></summary><div class="grille-categorie">'+formations.map(function(g){return carte(g,R.indexOf(g))}).join('')+'</div></details>';
+ }).join(''):'<div class="vide">Aucune formation trouvée.</div>';
  [].forEach.call(document.querySelectorAll('.puce'),function(b){b.classList.toggle('on',b.dataset.c===cat)});
 }
 function ouvrir(g){
