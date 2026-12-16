@@ -107,7 +107,7 @@ function afficher(){
  document.getElementById('grille').innerHTML=ordre.length?ordre.map(function(c,i){
   var formations=groupes[c];
   var titre=esc(NOMS[c]||c||'Autres formations');
-  return '<details class="groupe-categorie"'+(i===0?' open':'')+'><summary class="entete-categorie"><span>'+titre+'</span><span class="compte-categorie">'+formations.length+' formation'+(formations.length>1?'s':'')+'</span></summary><div class="grille-categorie">'+formations.map(function(g){return carte(g,R.indexOf(g))}).join('')+'</div></details>';
+  return '<details class="groupe-categorie"'+((cat||m)&&i===0?' open':'')+'><summary class="entete-categorie"><span>'+titre+'</span><span class="compte-categorie">'+formations.length+' formation'+(formations.length>1?'s':'')+'</span></summary><div class="grille-categorie">'+formations.map(function(g){return carte(g,R.indexOf(g))}).join('')+'</div></details>';
  }).join(''):'<div class="vide">Aucune formation trouvée.</div>';
  [].forEach.call(document.querySelectorAll('.puce'),function(b){b.classList.toggle('on',b.dataset.c===cat)});
 }
@@ -118,7 +118,7 @@ function ouvrir(g){
 function fermer(){document.getElementById('fond').classList.remove('ouvert')}
 document.getElementById('fond').onclick=function(e){if(e.target.id==='fond'||e.target.id==='fermer')fermer()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer()});
-document.getElementById('grille').onclick=function(e){var a=e.target.closest('.carte');if(!a)return;var g=R[+a.dataset.i];if(g&&g.m.length>1){e.preventDefault();ouvrir(g)}};
+document.getElementById('grille').onclick=function(e){var somme=e.target.closest('.entete-categorie');if(somme){var bloc=somme.parentElement;if(!bloc.open)[].forEach.call(document.querySelectorAll('.groupe-categorie'),function(d){if(d!==bloc)d.open=false});return}var a=e.target.closest('.carte');if(!a)return;var g=R[+a.dataset.i];if(g&&g.m.length>1){e.preventDefault();ouvrir(g)}};
 function page(n){return fetch('https://perfoventur.com/wp-json/tutor/v1/courses?paged='+n).then(function(r){return r.json()}).then(function(j){return j.data})}
 page(1).then(function(p1){
  var t=[p1];for(var i=2;i<=p1.total_page;i++)t.push(page(i));
