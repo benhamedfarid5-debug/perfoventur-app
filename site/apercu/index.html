@@ -384,6 +384,21 @@ body{
  .cat-action{margin-top:4px}
 }
 .cat-action{font-size:0!important}.cat-action:after{font-size:12px!important}
+
+/* Disposition stable : image, nom et nombre de formations sans élément superposé */
+.carte-categorie{display:flex;flex-direction:column}
+.cat-thumb{flex:0 0 190px}
+.cat-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:88px;padding:18px 21px;position:relative;z-index:2;background:#fff}
+.carte-categorie .titre{display:block;color:#24352b!important;-webkit-text-fill-color:#24352b;font-size:19px;line-height:1.35}
+.carte-categorie .resume-cat{display:block;color:#748078!important;-webkit-text-fill-color:#748078;font-size:13px;line-height:1.5}
+.cat-action{display:none!important}
+@media(max-width:720px){.cat-thumb{flex-basis:150px}.cat-copy{min-height:80px;padding:14px 15px}.carte-categorie .titre{font-size:17px}}
+@media(max-width:480px){
+ .carte-categorie{flex-direction:row;min-height:112px}
+ .cat-thumb{flex:0 0 120px;width:120px;height:auto;min-height:112px}
+ .cat-copy{min-height:112px;padding:13px 14px}
+ .carte-categorie .titre{font-size:16px}
+}
 </style>
 </head>
 <body>
