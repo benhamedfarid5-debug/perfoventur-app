@@ -186,6 +186,9 @@ const WHATSAPP='15145670252'; /* propriétaire (test) ; numéro réel Perfoventu
 const GREEN={url:'https://7107.api.greenapi.com',id:'710722853257'};
 async function envoyerWhatsApp(numero,texte){const jeton=lire('pv_green_jeton','');if(!jeton)throw new Error('pas de jeton');const r=await fetch(`${GREEN.url}/waInstance${GREEN.id}/sendMessage/${jeton}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chatId:numero+'@c.us',message:texte})});if(!r.ok)throw new Error('envoi');return r.json()}
 const ESPACE=location.origin+location.pathname+'#/espace';
+const BASE=location.origin+location.pathname;
+/* Démonstration : le code dépend de la référence, pour qu'il marche aussi sur le téléphone du client. Sur le vrai site, c'est le serveur qui le crée et le vérifie. */
+const codeDe=ref=>{let h=7;for(const ch of ref+'|perfoventur')h=(h*31+ch.charCodeAt(0))>>>0;return String(100000+h%900000)};
 const numIntl=(t,pays)=>{let d=String(t).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);
   if(pays==='DZ'&&d.startsWith('0'))d='213'+d.slice(1);else if(pays==='FR'&&d.startsWith('0'))d='33'+d.slice(1);else if(pays==='BE'&&d.startsWith('0'))d='32'+d.slice(1);
   else if(pays==='CA'&&d.length===10)d='1'+d;return d};
@@ -225,11 +228,14 @@ function vueEspace(){
   $('#code').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);$('#err').textContent=''};
   $('#btnCode').onclick=()=>{
     const v=$('#code').value;if(v.length!==6){$('#err').textContent='Le code doit contenir 6 chiffres.';return}
-    const cmds=commandes();const cmd=Object.values(cmds).find(x=>x.code===v);
+    const cmds=commandes();let cmd=Object.values(cmds).find(x=>x.code===v);
+    if(!cmd){const att=lire('pv_attente',[]).find(a=>codeDe(a.ref)===v);
+      if(att)cmd={ref:att.ref,formation:+att.f,expire:+att.exp,utilise:lire('pv_utilises',[]).includes(att.ref),attente:true};}
     if(!cmd){$('#err').textContent='Code invalide.';return}
     if(cmd.utilise){$('#err').textContent='Ce code a déjà été utilisé.';return}
     if(Date.now()>cmd.expire){$('#err').textContent='Ce code a expiré. Contactez Perfoventur.';return}
     cmd.utilise=true;ecrire('pv_commandes',cmds);
+    if(cmd.attente){const u=lire('pv_utilises',[]);u.push(cmd.ref);ecrire('pv_utilises',u);}
     const a=achats();if(!a.includes(cmd.formation))a.push(cmd.formation);ecrire('pv_achats',a);
     go('#/mes');};
   $('#btnDx').onclick=()=>{localStorage.removeItem('pv_compte');vueEspace();};
@@ -282,6 +288,7 @@ function vueCommander(id){
     const cmds=commandes();cmds[ref]={ref,formation:f.id,titre:f.titre,devise:dev,prix:PRIX[dev](f),nom:v('nom'),mail:v('mail'),tel:v('tel'),pays:v('pays'),canal,moyen,statut:'en attente',date:Date.now()};ecrire('pv_commandes',cmds);
     const btn=$('#btnValider');btn.disabled=true;btn.textContent='Envoi de la commande…';
     try{await envoyerWhatsApp(WHATSAPP,'🛒 NOUVELLE COMMANDE\n'+messageCommande(cmds[ref]));cmds[ref].notifie=true;}catch(e){cmds[ref].notifie=false;}
+    try{await envoyerWhatsApp(numIntl(v('tel'),v('pays')),`Bonjour ${v('nom')},\nMerci pour votre commande ${ref}\nFormation : ${f.titre}\nPrix : ${PRIX[dev](f)}\n\nChoisissez votre moyen de paiement (carte, virement ou espèces) ici :\n${BASE}#/payer/${ref}/${f.id}/${dev}\n\nL'équipe Perfoventur`);cmds[ref].lienEnvoye=true;}catch(e){cmds[ref].lienEnvoye=false;}
     ecrire('pv_commandes',cmds);go('#/ref/'+ref);};
 }
 
@@ -303,18 +310,34 @@ function vueReference(ref){
    <div id="envoiCode"></div></div>`;
   $('#msg').textContent=msg;
   $('#btnCopier').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('#btnCopier').textContent='Message copié'}catch(e){$('#btnCopier').textContent='Copie impossible'}};
-  $('#btnConfirmer').onclick=()=>{const cmds=commandes();const x=cmds[ref];
-    if(!x.code){x.code=String(Math.floor(100000+Math.random()*900000));x.expire=Date.now()+48*3600e3;x.statut='payée';ecrire('pv_commandes',cmds);}
-    $('#btnConfirmer').textContent='Code : '+x.code+' (valable 48 h, une seule fois)';afficherEnvoi(x);};
+  $('#btnConfirmer').onclick=async()=>{const cmds=commandes();const x=cmds[ref];
+    if(!x.code){x.code=codeDe(ref);x.expire=Date.now()+48*3600e3;x.statut='payée';ecrire('pv_commandes',cmds);}
+    $('#btnConfirmer').textContent='Code : '+x.code+' — envoi au client…';afficherEnvoi(x);
+    try{await envoyerWhatsApp(numIntl(x.tel,x.pays),messageCode(x));$('#btnConfirmer').textContent='✅ Code '+x.code+' envoyé au client sur WhatsApp';}
+    catch(e){$('#btnConfirmer').textContent='Code : '+x.code+' (envoyez-le avec les boutons ci-dessous)';}};
   if(c.code)afficherEnvoi(c);
 }
 
 function afficherEnvoi(x){
   const num=numIntl(x.tel,x.pays);
-  const m=`Bonjour ${x.nom},\nVotre paiement pour la formation « ${x.titre} » est confirmé.\nRéférence : ${x.ref}\nVotre code d'activation : ${x.code}\n(valable 48 heures, une seule fois)\n\nEntrez ce code dans votre espace : ${ESPACE}\n\nMerci, l'équipe Perfoventur`;
+  const m=messageCode(x);
   $('#envoiCode').innerHTML=`<p style="font-size:13px;margin:12px 0 6px">Envoyer le code au client (${x.canal==='sms'?'SMS':'WhatsApp'} choisi) :</p>
    <div class="boutons2"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${num}?text=${encodeURIComponent(m)}">WhatsApp</a>
    <a class="sms" href="sms:+${num}?body=${encodeURIComponent(m)}">SMS</a></div>`;
+}
+
+function messageCode(x){return `Bonjour ${x.nom},\nVotre paiement pour « ${x.titre} » est confirmé ✅\nRéférence : ${x.ref}\n\nVotre code d'activation : ${x.code}\n(valable 48 heures, une seule fois)\n\nOuvrez votre espace et entrez ce code pour voir vos vidéos :\n${BASE}#/activer/${x.ref}/${x.formation}/${x.expire}\n\nL'équipe Perfoventur`}
+
+function vuePayer(ref,fid,dev){
+  const f=TOUTES.find(x=>x.id==fid);if(!f)return go('#/');
+  if(!PRIX[dev])dev='DZD';
+  barre('Paiement');
+  const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+  $('#contenu').innerHTML=DEMO+`<div class="bloc" style="display:flex;gap:12px;align-items:center"><img src="${esc(f.img)}" style="width:64px;height:64px;border-radius:10px;object-fit:cover" alt=""><div><b style="font-size:14px">${esc(f.titre)}</b><div style="color:var(--orange);font-weight:700;margin-top:4px">${esc(PRIX[dev](f))}</div><div style="font-size:12px;color:var(--gris)">Référence : ${esc(ref)}</div></div></div>
+  <h2 style="margin-top:18px">Choisissez votre moyen de paiement</h2>
+  <div class="bloc"><h2>💳 Carte bancaire</h2><p style="font-size:14px;color:var(--gris);line-height:1.6">${dev==='DZD'?'Carte CIB ou Edahabia, paiement sécurisé SATIM.':'Visa ou Mastercard.'}</p><a class="bouton" href="https://perfoventur.com/abonnement-promo/" target="_blank" rel="noopener">Payer par carte</a></div>
+  <div class="bloc"><h2>🏦 Virement</h2><p style="font-size:14px;color:var(--gris);line-height:1.6">Un conseiller vous envoie les coordonnées bancaires. Indiquez la référence ${esc(ref)} dans votre virement.</p><a class="second" target="_blank" rel="noopener" href="${wa('Bonjour, je souhaite payer par virement la commande '+ref)}">Recevoir les coordonnées bancaires</a></div>
+  ${dev==='DZD'?`<div class="bloc"><h2>💵 Paiement à la remise du code d'activation</h2><div class="note">Un conseiller vous contactera pour finaliser votre commande. Après confirmation de votre règlement, vous recevrez votre code d'activation par SMS ou WhatsApp.</div><a class="second" target="_blank" rel="noopener" href="${wa('Bonjour, je choisis le paiement à la remise du code pour la commande '+ref)}">Choisir ce mode de paiement</a></div>`:''}`;
 }
 
 function go(h){location.hash=h}
@@ -327,6 +350,9 @@ function router(){
   else if(h.startsWith('#/f/'))vueFormation(h.slice(4));
   else if(h.startsWith('#/commander/'))vueCommander(h.slice(12));
   else if(h.startsWith('#/ref/'))vueReference(decodeURIComponent(h.slice(6)));
+  else if(h.startsWith('#/payer/')){const[r,fid,dev]=h.slice(8).split('/');vuePayer(decodeURIComponent(r),fid,dev);}
+  else if(h.startsWith('#/activer/')){const[r,fid,exp]=h.slice(10).split('/');const l=lire('pv_attente',[]);
+    if(!l.some(a=>a.ref===r))l.push({ref:r,f:fid,exp});ecrire('pv_attente',l);go('#/espace');}
   else if(h==='#/mes')vueMes();
   else if(h==='#/espace')vueEspace();
   else vueAccueil();
