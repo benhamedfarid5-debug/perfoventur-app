@@ -6,16 +6,16 @@
 <title>Perfoventur – Formations en ligne</title>
 <meta name="theme-color" content="#0B1220">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--fond:#0B1220;--carte:#121B2E;--bord:#1E2A44;--texte:#EEF2F8;--gris:#94A3B8;--orange:#F28C28}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--fond);color:var(--texte);-webkit-font-smoothing:antialiased}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--fond);color:var(--texte);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .boite{max-width:1240px;margin:0 auto;padding:0 20px}
 .haut{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--bord)}
 .ligne{display:flex;align-items:center;gap:24px;padding:14px 0}
-.logo{font-weight:800;letter-spacing:1.5px;font-size:20px;white-space:nowrap}.logo b{color:var(--orange)}
+ .logo{font-family:'Outfit',sans-serif;font-weight:800;letter-spacing:1.5px;font-size:20px;white-space:nowrap}.logo b{color:var(--orange)}
 .recherche{flex:1;max-width:560px;position:relative}
 .recherche input{width:100%;font:inherit;font-size:15px;color:var(--texte);background:#16213A;border:1px solid var(--bord);border-radius:999px;padding:11px 16px 11px 44px;outline:none}
 .recherche input:focus{border-color:var(--orange)}
@@ -29,15 +29,15 @@ a{color:inherit;text-decoration:none}
 .puce{flex:0 0 auto;font:inherit;font-size:13px;font-weight:600;color:var(--texte);background:transparent;border:1px solid var(--bord);border-radius:999px;padding:8px 16px;cursor:pointer}
 .puce.on{background:var(--orange);border-color:var(--orange);color:#fff}
 .entete{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 16px}
-.entete h1{font-size:24px;font-weight:800}
+ .entete h1{font-family:'Outfit',sans-serif;font-size:26px;font-weight:800}
 .entete span{color:var(--gris);font-size:14px}
-.grille{display:block;padding-bottom:40px}.groupe-categorie{margin:0 0 12px;border:1px solid var(--bord);border-radius:14px;background:var(--carte);overflow:hidden}.entete-categorie{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;list-style:none;cursor:pointer;font-size:19px;font-weight:800;line-height:1.3}.entete-categorie::-webkit-details-marker{display:none}.entete-categorie:after{content:'+';color:var(--orange);font-size:22px;line-height:1}.groupe-categorie[open]>.entete-categorie:after{content:'−'}.compte-categorie{font-size:12px;font-weight:600;color:var(--gris);white-space:nowrap}.grille-categorie{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:0 14px 16px}
-.carte{display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--bord);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s}
-.carte:hover{transform:translateY(-4px);border-color:#33415f}
-.carte img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#1a2540}
-.corps{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.grille{display:block;padding-bottom:40px}.groupe-categorie{margin:0 0 12px;border:1px solid var(--bord);border-radius:14px;background:var(--carte);overflow:hidden} .entete-categorie{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;list-style:none;cursor:pointer;font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;line-height:1.3}.entete-categorie::-webkit-details-marker{display:none}.entete-categorie:after{content:'+';color:var(--orange);font-size:22px;line-height:1}.groupe-categorie[open]>.entete-categorie:after{content:'−'}.compte-categorie{font-size:12px;font-weight:600;color:var(--gris);white-space:nowrap} .grille-categorie{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:0 14px 16px}
+ .carte{display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--bord);border-radius:20px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+ .carte:hover{transform:translateY(-4px);border-color:#33415f;box-shadow:0 16px 34px rgba(0,0,0,.28)}.carte:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+ .visuel{position:relative;overflow:hidden;aspect-ratio:16/10;background:radial-gradient(circle at 80% 20%,#354360 0,transparent 38%),linear-gradient(135deg,#1e3152,#101a2c);isolation:isolate}.visuel img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.carte:hover .visuel img{transform:scale(1.04)}.visuel:after{content:'';position:absolute;inset:45% 0 0;z-index:0;background:linear-gradient(0deg,rgba(11,18,32,.58),transparent);pointer-events:none}.visuel .cat{position:absolute;left:13px;top:13px;z-index:1;padding:6px 10px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(11,18,32,.78);backdrop-filter:blur(10px);color:#ffb86b;font-size:10px;letter-spacing:.8px}.visuel .aperçu{position:absolute;right:13px;bottom:12px;z-index:1;color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 5px #000}.visuel-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:radial-gradient(circle at 78% 18%,rgba(242,140,40,.35),transparent 32%),linear-gradient(135deg,#1e3152,#101a2c);color:#fff;font-family:'Outfit',sans-serif;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.visuel-fallback .symbole{font-size:34px;color:var(--orange)}.visuel-fallback[hidden]{display:none}
+ .corps{padding:17px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .cat{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--orange)}
-.titre{font-size:16px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .titre{font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;line-height:1.32;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .bas{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:8px}
 .prix{font-weight:800;font-size:16px}.prix del{color:var(--gris);font-weight:500;font-size:13px;margin-left:6px}
 .voir{font-size:13px;font-weight:700;color:var(--orange)}
@@ -49,7 +49,7 @@ a{color:inherit;text-decoration:none}
 .fenetre{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--carte);border:1px solid var(--bord);border-radius:18px}
 .fenetre img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block}
 .fenetre .in{padding:18px 20px 20px}
-.fenetre h2{font-size:20px;font-weight:800;margin:6px 0 4px}
+ .fenetre h2{font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;margin:6px 0 4px}
 .fenetre p{color:var(--gris);font-size:14px;margin-bottom:14px}
 .lvl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--bord);border-radius:12px;margin-top:10px;font-weight:600}
 .lvl:hover{border-color:var(--orange)}
@@ -61,10 +61,10 @@ a{color:inherit;text-decoration:none}
  .menu{order:4;flex-basis:100%;margin:0;overflow-x:auto;scrollbar-width:none}
  .menu::-webkit-scrollbar{display:none}
  .grille-categorie{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 10px 12px}
- .corps{padding:10px 12px 12px}.titre{font-size:15px}.prix{font-size:14px}.voir{display:none}
+  .corps{padding:12px}.titre{font-size:16px}.prix{font-size:15px}.voir{display:none}
  .entete h1{font-size:20px}
 }
-@media(max-width:520px){.entete-categorie{padding:14px;font-size:18px}.grille-categorie{grid-template-columns:1fr;gap:12px;padding:0 10px 12px}.corps{padding:12px 14px 14px}.titre{font-size:16px}.prix{font-size:16px}}
+@media(max-width:520px){.entete-categorie{padding:14px;font-size:19px}.grille-categorie{grid-template-columns:1fr;gap:14px;padding:0 10px 12px}.corps{padding:14px 16px 16px}.titre{font-size:18px;line-height:1.35}.prix{font-size:16px}.visuel{aspect-ratio:16/9}}
 </style>
 </head>
 <body>
@@ -92,9 +92,9 @@ function rang(l){l=sans(l);if(/debut|initi|a1/.test(l))return 1;if(/interm|b1/.t
 function da(n){return Number(n).toLocaleString('fr-FR')+' DA'}
 function pv(f){var p=+f.price||0,s=+f.sale_price||0;return s>0&&s<p?s:p}
 function prix(f){var p=+f.price||0,s=+f.sale_price||0;if(s>0&&s<p)return da(s)+'<del>'+da(p)+'</del>';return p>0?da(p):'Gratuit'}
-function carte(g,i){var f=g.m[0],plus=g.m.length>1;
+function carte(g,i){var f=g.m[0],plus=g.m.length>1,catNom=NOMS[g.cat]||g.cat||'Formation',nomFormation=plus?g.nom:f.titre;
  var pr=plus?(function(){var mn=Math.min.apply(null,g.m.map(pv));return mn>0?'<small>dès</small>'+da(mn):'Gratuit'})():prix(f);
- return '<a class="carte" href="'+(plus?'#':'../#/f/'+f.id)+'" data-i="'+i+'"><img loading="lazy" src="'+esc(f.img||'')+'" alt=""><div class="corps"><div class="cat">'+esc(NOMS[g.cat]||'Formation')+'</div><div class="titre">'+esc(plus?g.nom:f.titre)+'</div>'+(plus?'<span class="niv">'+g.m.length+' niveaux</span>':'')+'<div class="bas"><div class="prix">'+pr+'</div><div class="voir">Voir →</div></div></div></a>'}
+ return '<a class="carte" href="'+(plus?'#':'../#/f/'+f.id)+'" data-i="'+i+'" aria-label="'+esc(nomFormation)+'"><div class="visuel"><img loading="lazy" src="'+esc(f.img||'')+'" alt="'+esc(nomFormation)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="visuel-fallback" hidden><span class="symbole" aria-hidden="true">✦</span><span>'+esc(catNom)+'</span></div><div class="cat">'+esc(catNom)+'</div><span class="aperçu">Aperçu de la formation</span></div><div class="corps"><div class="titre">'+esc(nomFormation)+'</div>'+(plus?'<span class="niv">'+g.m.length+' niveaux</span>':'')+'<div class="bas"><div class="prix">'+pr+'</div><div class="voir">Voir →</div></div></div></a>'}
 var R=[];
 function afficher(){
  var m=sans(q.trim());
