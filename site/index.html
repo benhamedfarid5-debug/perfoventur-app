@@ -271,10 +271,11 @@ function vueCommander(id){
     const dev=dz?'DZD':$('#c_dev').value;$('#prixAff').textContent=PRIX[dev](f);
     $('#moyens').innerHTML=dz
       ?`<label><input type="radio" name="moyen" value="remise" checked>Paiement à la remise du code d'activation</label><label><input type="radio" name="moyen" value="cib">Carte CIB / Edahabia</label>`
-      :`<label><input type="radio" name="moyen" value="virement" checked>Virement bancaire</label><label><input type="radio" name="moyen" value="carte">Carte bancaire internationale</label>`;
+      :`<label><input type="radio" name="moyen" value="virement" checked>Virement bancaire</label><label><input type="radio" name="moyen" value="carte">Carte bancaire internationale</label><label><input type="radio" name="moyen" value="remise">Paiement à la remise du code d'activation</label>`;
     document.querySelectorAll('[name=moyen]').forEach(r=>r.onchange=note);note();};
   const note=()=>{const m=(document.querySelector('[name=moyen]:checked')||{}).value;
-    $('#noteRemise').innerHTML=m==='remise'?'<div class="note">Un conseiller vous contactera pour finaliser votre commande. Après confirmation de votre règlement, vous recevrez votre code d\'activation par SMS ou WhatsApp.</div>':'';};
+    $('#noteRemise').innerHTML=m==='remise'?'<div class="note">Un conseiller vous contactera pour finaliser votre commande. Après confirmation de votre règlement, vous recevrez votre code d\'activation par SMS ou WhatsApp.</div><div class="champ"><label>Numéro de mobile (pour recevoir le code par SMS)</label><input id="c_mob" type="tel" placeholder="0560 00 00 00"></div>':'';
+    if($('#c_mob'))$('#c_mob').value=$('#c_tel').value;};
   $('#c_pays').onchange=maj;$('#c_dev').onchange=maj;maj();
   $('#btnValider').onclick=async()=>{
     const v=k=>$('#c_'+k).value.trim();
@@ -285,14 +286,16 @@ function vueCommander(id){
     const ref='PV-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
     const canal=document.querySelector('[name=canal]:checked').value;
     const moyen=document.querySelector('[name=moyen]:checked').parentElement.textContent.trim();
-    const cmds=commandes();cmds[ref]={ref,formation:f.id,titre:f.titre,devise:dev,prix:PRIX[dev](f),nom:v('nom'),mail:v('mail'),tel:v('tel'),pays:v('pays'),canal,moyen,statut:'en attente',date:Date.now()};ecrire('pv_commandes',cmds);
+    const mob=$('#c_mob')?$('#c_mob').value.trim():'';
+    if($('#c_mob')&&mob.replace(/\D/g,'').length<8){$('#err').textContent='Entrez votre numéro de mobile pour recevoir le code par SMS.';return}
+    const cmds=commandes();cmds[ref]={ref,formation:f.id,titre:f.titre,devise:dev,prix:PRIX[dev](f),nom:v('nom'),mail:v('mail'),tel:v('tel'),pays:v('pays'),canal,moyen,mob,statut:'en attente',date:Date.now()};ecrire('pv_commandes',cmds);
     const btn=$('#btnValider');btn.disabled=true;btn.textContent='Envoi de la commande…';
     try{await envoyerWhatsApp(WHATSAPP,'🛒 NOUVELLE COMMANDE\n'+messageCommande(cmds[ref]));cmds[ref].notifie=true;}catch(e){cmds[ref].notifie=false;}
     try{await envoyerWhatsApp(numIntl(v('tel'),v('pays')),`Bonjour ${v('nom')},\nMerci pour votre commande ${ref}\nFormation : ${f.titre}\nPrix : ${PRIX[dev](f)}\n\nChoisissez votre moyen de paiement (carte, virement ou espèces) ici :\n${BASE}#/payer/${ref}/${f.id}/${dev}\n\nL'équipe Perfoventur`);cmds[ref].lienEnvoye=true;}catch(e){cmds[ref].lienEnvoye=false;}
     ecrire('pv_commandes',cmds);go('#/ref/'+ref);};
 }
 
-function messageCommande(c){return `Bonjour Perfoventur,\nJe souhaite commander la formation : ${c.titre}\nPrix : ${c.prix} (${c.devise})\nPaiement : ${c.moyen}\nRéférence : ${c.ref}\nNom : ${c.nom}\nTéléphone : ${c.tel}\nE-mail : ${c.mail}`}
+function messageCommande(c){return `Bonjour Perfoventur,\nJe souhaite commander la formation : ${c.titre}\nPrix : ${c.prix} (${c.devise})\nPaiement : ${c.moyen}\nRéférence : ${c.ref}\nNom : ${c.nom}\nTéléphone : ${c.tel}\nE-mail : ${c.mail}${c.mob?'\nMobile pour le code SMS : '+c.mob:''}`}
 
 function vueReference(ref){
   const c=commandes()[ref];if(!c)return go('#/');
@@ -337,11 +340,7 @@ function vuePayer(ref,fid,dev){
   <h2 style="margin-top:18px">Choisissez votre moyen de paiement</h2>
   <div class="bloc"><h2>💳 Carte bancaire</h2><p style="font-size:14px;color:var(--gris);line-height:1.6">${dev==='DZD'?'Carte CIB ou Edahabia, paiement sécurisé SATIM.':'Visa ou Mastercard.'}</p><a class="bouton" href="https://perfoventur.com/abonnement-promo/" target="_blank" rel="noopener">Payer par carte</a></div>
   <div class="bloc"><h2>🏦 Virement</h2><p style="font-size:14px;color:var(--gris);line-height:1.6">Un conseiller vous envoie les coordonnées bancaires. Indiquez la référence ${esc(ref)} dans votre virement.</p><a class="second" target="_blank" rel="noopener" href="${wa('Bonjour, je souhaite payer par virement la commande '+ref)}">Recevoir les coordonnées bancaires</a></div>
-  ${dev==='DZD'?`<div class="bloc"><h2>💵 Paiement à la remise du code d'activation</h2><div class="note">Un conseiller vous contactera pour finaliser votre commande. Après confirmation de votre règlement, vous recevrez votre code d'activation par SMS ou WhatsApp.</div><div class="champ" style="margin-top:10px"><label>Votre numéro de mobile (pour recevoir le code par SMS)</label><input id="cashTel" type="tel" placeholder="0560 00 00 00"></div><div class="erreur" id="cashErr"></div><button class="bouton" id="btnCash">Choisir le paiement en espèces</button></div>`:''}`;
-  const bc=$('#btnCash');if(bc){$('#cashTel').oninput=()=>$('#cashErr').textContent='';
-    bc.onclick=()=>{const n=$('#cashTel').value.trim();if(n.replace(/\D/g,'').length<9){$('#cashErr').textContent='Entrez un numéro de mobile valide.';return}
-      window.open(wa(`Bonjour Perfoventur,\nJe choisis le paiement en espèces (à la remise du code) pour la commande ${ref}.\nMon mobile pour recevoir le code par SMS : ${n}`),'_blank');
-      bc.textContent='✅ Demande envoyée. Vous recevrez votre code par SMS.';bc.disabled=true;};}
+  ${true?`<div class="bloc"><h2>💵 Paiement à la remise du code d'activation</h2><div class="note">Un conseiller vous contactera pour finaliser votre commande. Après confirmation de votre règlement, vous recevrez votre code d'activation par SMS ou WhatsApp.</div><a class="second" target="_blank" rel="noopener" href="${wa('Bonjour, je choisis le paiement à la remise du code pour la commande '+ref)}">Choisir ce mode de paiement</a></div>`:''}`;
 }
 
 function go(h){location.hash=h}
