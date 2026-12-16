@@ -181,7 +181,7 @@ async function vueFormation(id){
 
 /* ===== Mode application (Play Store) : aucun bouton de paiement ===== */
 const MODE_APP=new URLSearchParams(location.search).has('app')||matchMedia('(display-mode: standalone)').matches;
-const WHATSAPP='15145670252'; /* Perfoventur (test) = le téléphone relié à Green API (le 52) ; numéro réel : 213560761999 */
+const WHATSAPP='15145733704'; /* Perfoventur (test) = le 04, avec WhatsApp Business (réponse automatique). Le robot Green API est sur le 52 et lui signale les commandes. Numéro réel : 213560761999 */
 /* Envoi automatique WhatsApp (Green API, test). Le jeton n'est jamais dans le code : il est gardé dans le navigateur (lien #/reglage/JETON). En version réelle : sur le serveur du client. */
 const GREEN={url:'https://7107.api.greenapi.com',id:'710722853257'};
 async function envoyerWhatsApp(numero,texte){const jeton=lire('pv_green_jeton','');if(!jeton)throw new Error('pas de jeton');const r=await fetch(`${GREEN.url}/waInstance${GREEN.id}/sendMessage/${jeton}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chatId:numero+'@c.us',message:texte})});if(!r.ok)throw new Error('envoi');return r.json()}
