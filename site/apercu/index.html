@@ -127,8 +127,16 @@ function prix(f){var p=+f.price||0,s=+f.sale_price||0;if(s>0&&s<p)return da(s)+'
 function carte(g,i){var f=g.m[0],plus=g.m.length>1,catNom=NOMS[g.cat]||g.cat||'Formation',nomFormation=plus?g.nom:f.titre;
  var pr=plus?(function(){var mn=Math.min.apply(null,g.m.map(pv));return mn>0?'<small>dès</small>'+da(mn):'Gratuit'})():prix(f);
  return '<a class="carte" href="'+(plus?'#':'../#/f/'+f.id)+'" data-i="'+i+'" aria-label="Voir l’aperçu de '+esc(nomFormation)+'"><div class="visuel"><img loading="lazy" src="'+esc(f.img||'')+'" alt="'+esc(nomFormation)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="visuel-fallback" hidden><span class="symbole" aria-hidden="true">✦</span><span>'+esc(catNom)+'</span></div><span class="cat">'+esc(catNom)+'</span><span class="aperçu"><span aria-hidden="true">↗</span> Aperçu</span></div><div class="corps"><div class="titre">'+esc(nomFormation)+'</div>'+(plus?'<span class="niv">'+g.m.length+' niveaux</span>':'')+'<div class="bas"><div class="prix">'+pr+'</div><div class="voir">Voir la formation →</div></div></div></a>'}
-function carteCategorie(c,liste){var g=liste[0],f=g.m[0],label=NOMS[c]||c||'Formation';
- return '<button type="button" class="carte-categorie" data-cat="'+esc(c)+'"><span class="visuel"><img loading="lazy" src="'+esc(f.img||'')+'" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="visuel-fallback" hidden><span class="symbole" aria-hidden="true">✦</span><span>'+esc(label)+'</span></span><span class="cat">Explorer</span><span class="aperçu">Découvrir les cours</span></span><span class="corps"><span class="titre">'+esc(label)+'</span><span class="resume-cat">'+liste.length+' formations disponibles</span><span class="action-explorer">Voir les formations <span aria-hidden="true">→</span></span></span></button>}
+function carteCategorie(c,liste){
+ var g=liste[0],f=g.m[0],label=NOMS[c]||c||"Formation";
+ return "<button type='button' class='carte-categorie' data-cat='"+esc(c)+"'>"+
+ "<span class='visuel'><img loading='lazy' src='"+esc(f.img||"")+"' alt='' onerror=\"this.hidden=true;this.nextElementSibling.hidden=false\">"+
+ "<span class='visuel-fallback' hidden><span class='symbole' aria-hidden='true'>✦</span><span>"+esc(label)+"</span></span>"+
+ "<span class='cat'>Explorer</span><span class='aperçu'>Découvrir les cours</span></span>"+
+ "<span class='corps'><span class='titre'>"+esc(label)+"</span>"+
+ "<span class='resume-cat'>"+liste.length+" formations disponibles</span>"+
+ "<span class='action-explorer'>Voir les formations <span aria-hidden='true'>→</span></span></span></button>";
+}
 var R=[];
 function afficher(){
  var m=sans(q.trim());
