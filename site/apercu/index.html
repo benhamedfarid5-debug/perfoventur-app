@@ -435,6 +435,18 @@ body{
  .carte-categorie .titre{font-size:17px}
  .carte-categorie .resume-cat{font-size:14px}
 }
+
+.pied{margin-top:72px;background:#353a40;color:#edf0f1;border-top:1px solid rgba(165,211,77,.38)}
+.pied-haut{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:38px 24px 32px}
+.pied-marque{max-width:350px}
+.pied-logo{display:inline-block;font-family:"Poppins",system-ui,sans-serif;font-size:20px;font-weight:500;letter-spacing:.035em;color:#f5f6f7}
+.pied-logo span{color:#a5d34d}
+.pied-marque p{margin-top:10px;color:#c1c6c9;font-size:14px;font-weight:300;line-height:1.7}
+.pied-liens{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px 28px}
+.pied-liens a{color:#e0e3e5;font-size:14px;font-weight:300;transition:color .2s}
+.pied-liens a:hover{color:#a5d34d}
+.pied-bas{display:flex;justify-content:space-between;gap:16px;padding:16px 24px 20px;border-top:1px solid rgba(255,255,255,.12);color:#b6bcc0;font-size:12px;font-weight:300}
+@media(max-width:680px){.pied{margin-top:52px}.pied-haut{align-items:flex-start;flex-direction:column;gap:24px;padding:30px 24px 26px}.pied-liens{justify-content:flex-start;gap:12px 22px}.pied-bas{flex-direction:column;gap:6px;padding:14px 24px 18px}}
 </style>
 </head>
 <body>
@@ -448,6 +460,19 @@ body{
  <div class="entete"><div><div class="sur-titre">CATALOGUE PERFOVENTUR</div><h1 id="titre">Explorez par catégorie</h1><p id="description">Choisissez un domaine pour découvrir les formations et leurs images.</p></div><span id="nb"></span><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 360 270" role="presentation"><defs><linearGradient id="capTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fff4"/><stop offset=".48" stop-color="#b5e9bd"/><stop offset="1" stop-color="#73bf8c"/></linearGradient><linearGradient id="capBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9dfba"/><stop offset=".48" stop-color="#eff3dd"/><stop offset="1" stop-color="#62a977"/></linearGradient><linearGradient id="capTassel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efb4cf"/><stop offset="1" stop-color="#b976a5"/></linearGradient><filter id="capShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="10"/></filter></defs><ellipse cx="184" cy="223" rx="108" ry="17" fill="#214e35" opacity=".2" filter="url(#capShadow)"/><path d="M101 99h166l-14 91c-42 35-95 35-138 0z" fill="url(#capBase)"/><path d="M42 87 177 30l137 57-136 65z" fill="url(#capTop)" stroke="#d9f4d9" stroke-width="2"/><path d="M42 87c34-24 67-34 103-34 14 0 26 1 37 4" fill="none" stroke="url(#capTassel)" stroke-width="4" stroke-linecap="round"/><circle cx="184" cy="57" r="7" fill="#6aa77a"/><path d="M43 89v74" fill="none" stroke="url(#capTassel)" stroke-width="3"/><circle cx="43" cy="165" r="5" fill="#d28caf"/><path d="M39 170v45m4-43v44m4-45v44" fill="none" stroke="url(#capTassel)" stroke-width="3" stroke-linecap="round"/></svg></div></div>
  <div class="grille" id="grille"><div class="charge">Chargement…</div></div>
 </main>
+<footer class="pied">
+ <div class="boite pied-haut">
+  <div class="pied-marque">
+   <a class="pied-logo" href="#">PERFO<span>VENTUR</span></a>
+   <p>Des formations pour développer vos compétences et avancer à votre rythme.</p>
+  </div>
+  <nav class="pied-liens" aria-label="Navigation de pied de page">
+   <a href="#">Accueil</a><a href="#lienCats">Catégories</a><a href="../#/mes">Mes formations</a><a href="../#/espace">Mon espace</a>
+  </nav>
+ </div>
+ <div class="boite pied-bas"><span>© <span id="annee-pied"></span> Perfoventur</span><span>Formations en ligne</span></div>
+</footer>
+
 <div class="fond" id="fond"><div class="fenetre" id="fenetre"></div></div>
 <script>
 var NOMS={'langues':'Langues','bureautique':'Bureautique','cao-dao':'CAO / DAO','developpeme':'Développement','infographie':'Infographie','management':'Management','montage-vide':'Montage vidéo','productivite':'Productivité','reconversio':'Reconversion','securite':'Sécurité','soft-skills':'Soft skills','vente-mar':'Vente / Marketing','comptabilite':'Comptabilité'};
@@ -525,5 +550,6 @@ page(1).then(function(p1){
 document.getElementById('q').oninput=function(e){q=e.target.value;afficher()};
 document.getElementById('lienCats').onclick=function(e){e.preventDefault();document.getElementById('puces').scrollIntoView({behavior:'smooth'})};
 </script>
+<script>document.getElementById('annee-pied').textContent=new Date().getFullYear();</script>
 </body>
 </html>
