@@ -314,6 +314,38 @@ body{font-weight:400;line-height:1.7}
  .carte .prix{font-weight:600}
  .carte .voir{font-weight:500}
 }
+/* Menu fin, grille régulière et fond à dégradé discret */
+body{
+ background-color:#c8cbcf;
+ background-image:
+  radial-gradient(ellipse at 12% 2%,rgba(165,211,77,.24),transparent 36%),
+  radial-gradient(ellipse at 94% 26%,rgba(75,116,89,.11),transparent 34%),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.16) 1px,transparent 1px,transparent 25px),
+  linear-gradient(120deg,#d9dcde 0%,#c8cbcf 48%,#bec4c2 100%);
+ background-attachment:fixed,fixed,fixed,fixed
+}
+.menu{gap:8px}
+.menu a{position:relative;padding:13px 12px;border-radius:0;font-size:12px;font-weight:300;letter-spacing:.055em;text-transform:uppercase;color:#e2e5e7;background:transparent}
+.menu a:hover{color:#fff;background:transparent}
+.menu a.on{color:#fff;background:transparent}
+.menu a.on:after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:#a5d34d}
+.grille{gap:30px 26px}
+.grille.categories{gap:22px}
+.carte-categorie{min-height:116px;padding:18px}
+@media(max-width:1000px){
+ .menu a{font-size:12px;letter-spacing:.04em}
+ .grille{gap:24px 20px}
+ .grille.categories{gap:18px}
+}
+@media(max-width:560px){
+ body{background-attachment:scroll,scroll,scroll,scroll}
+ .menu{gap:4px}
+ .menu a{font-size:11px;font-weight:400;letter-spacing:.035em;padding:10px 9px}
+ .menu a.on:after{left:9px;right:9px;bottom:2px}
+ .grille{gap:20px;padding-top:25px}
+ .grille.categories{gap:15px}
+ .carte-categorie{min-height:102px;padding:14px}
+}
 </style>
 </head>
 <body>
