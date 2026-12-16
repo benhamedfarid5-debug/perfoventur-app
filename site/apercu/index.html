@@ -415,6 +415,26 @@ body{
 .carte-categorie .cat-copy{background:#fff;border-top:0}
 .carte-categorie .titre{color:#24352b!important;-webkit-text-fill-color:#24352b}
 .carte-categorie .resume-cat{color:#486f3d!important;-webkit-text-fill-color:#486f3d;font-weight:500}
+
+/* Cartes horizontales comme la référence : gris anthracite, texte blanc, accent vert */
+.grille.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px}
+.carte-categorie{display:grid!important;grid-template-columns:150px minmax(0,1fr);grid-template-rows:150px;min-height:150px;padding:0;overflow:hidden;background:#3b3f44!important;border:1px solid #555b61;border-radius:17px;box-shadow:0 8px 20px rgba(20,25,28,.14)}
+.carte-categorie:hover{border-color:#72797e;box-shadow:0 12px 26px rgba(20,25,28,.2)}
+.cat-thumb{grid-column:1;grid-row:1;width:100%;height:150px;min-height:150px;flex:none;border-radius:0;background:#34383c}
+.cat-thumb img{width:100%;height:100%;object-fit:cover}
+.cat-thumb:after{display:none}
+.carte-categorie .cat-copy{grid-column:2;grid-row:1;display:flex;width:100%;min-width:0;min-height:150px;box-sizing:border-box;align-items:flex-start;justify-content:center;gap:7px;padding:20px;background:#3b3f44!important;border:0}
+.carte-categorie .titre{color:#f5f6f7!important;-webkit-text-fill-color:#f5f6f7;font-size:19px;font-weight:400;line-height:1.35}
+.carte-categorie .resume-cat{color:#a5d34d!important;-webkit-text-fill-color:#a5d34d;font-size:14px;font-weight:500;line-height:1.5}
+.carte-categorie .cat-action{display:none!important}
+@media(max-width:720px){.grille.categories{grid-template-columns:1fr;gap:14px}}
+@media(max-width:480px){
+ .carte-categorie{grid-template-columns:140px minmax(0,1fr);grid-template-rows:140px;min-height:140px;border-radius:15px}
+ .cat-thumb{height:140px;min-height:140px}
+ .carte-categorie .cat-copy{min-height:140px;padding:16px}
+ .carte-categorie .titre{font-size:17px}
+ .carte-categorie .resume-cat{font-size:14px}
+}
 </style>
 </head>
 <body>
