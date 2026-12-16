@@ -86,7 +86,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&am
 function dec(s){var t=document.createElement('textarea');t.innerHTML=s;return t.value}
 function sans(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'")}
 function nom(x){var k=x.split(/ NIVEAU /i)[0];k=k.replace(/\s*\([^)]*\)\s*$/,'');var r=new RegExp('\\s*[-–:]?\\s*'+NIV+'\\s*$','i');k=k.replace(r,'');k=k.replace(r,'');return k.replace(/\s*[-–:]\s*$/,'').trim()}
-function niveau(f,n){var l=f.titre.slice(n.length).replace(/^[\s\-–:]+/,'').replace(/^NIVEAU\s+/i,'').replace(/^\((.*)\)$/,'$1').trim();return l||f.titre}
+function niveau(f,n){var l=f.titre.slice(n.length).replace(/^[\s\-–:]+/,'').replace(/^\([A-Z]+\)\s*/,'').replace(/^NIVEAU\s+/i,'').replace(/^\((.*)\)$/,'$1').trim();return l||f.titre}
 function rang(l){l=sans(l);if(/debut|initi|a1/.test(l))return 1;if(/interm|b1/.test(l))return 2;if(/avanc|perfect|c1/.test(l))return 3;if(/expert/.test(l))return 4;return 5}
 function da(n){return Number(n).toLocaleString('fr-FR')+' DA'}
 function pv(f){var p=+f.price||0,s=+f.sale_price||0;return s>0&&s<p?s:p}
