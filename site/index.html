@@ -227,9 +227,9 @@ function vueEspace(){
     <button class="second" id="btnDx">Se déconnecter</button></div>`;
   $('#code').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);$('#err').textContent=''};
   $('#btnCode').onclick=()=>{
-    const v=$('#code').value;if(v.length!==6){$('#err').textContent='Le code doit contenir 6 chiffres.';return}
+    const v=$('#code').value;if(v.length!==6&&v!=='1111'){$('#err').textContent='Le code doit contenir 6 chiffres.';return}
     const cmds=commandes();let cmd=Object.values(cmds).find(x=>x.code===v);
-    if(!cmd){const att=lire('pv_attente',[]).find(a=>codeDe(a.ref)===v);
+    if(!cmd){const att=lire('pv_attente',[]).find(a=>codeDe(a.ref)===v||(v==='1111'&&a.m==='c'));
       if(att)cmd={ref:att.ref,formation:+att.f,expire:+att.exp,utilise:lire('pv_utilises',[]).includes(att.ref),attente:true};}
     if(!cmd){$('#err').textContent='Code invalide.';return}
     if(cmd.utilise){$('#err').textContent='Ce code a déjà été utilisé.';return}
@@ -311,7 +311,7 @@ function vueReference(ref){
   $('#msg').textContent=msg;
   $('#btnCopier').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('#btnCopier').textContent='Message copié'}catch(e){$('#btnCopier').textContent='Copie impossible'}};
   $('#btnConfirmer').onclick=async()=>{const cmds=commandes();const x=cmds[ref];
-    if(!x.code){x.code=codeDe(ref);x.expire=Date.now()+48*3600e3;x.statut='payée';ecrire('pv_commandes',cmds);}
+    if(!x.code){x.code=/remise/i.test(x.moyen||'')?'1111':codeDe(ref); /* test : paiement en espèces = code 1111 */x.expire=Date.now()+48*3600e3;x.statut='payée';ecrire('pv_commandes',cmds);}
     $('#btnConfirmer').textContent='Code : '+x.code+' — envoi au client…';afficherEnvoi(x);
     try{await envoyerWhatsApp(numIntl(x.tel,x.pays),messageCode(x));$('#btnConfirmer').textContent='✅ Code '+x.code+' envoyé au client sur WhatsApp';}
     catch(e){$('#btnConfirmer').textContent='Code : '+x.code+' (envoyez-le avec les boutons ci-dessous)';}};
@@ -326,7 +326,7 @@ function afficherEnvoi(x){
    <a class="sms" href="sms:+${num}?body=${encodeURIComponent(m)}">SMS</a></div>`;
 }
 
-function messageCode(x){return `Bonjour ${x.nom},\nVotre paiement pour « ${x.titre} » est confirmé ✅\nRéférence : ${x.ref}\n\nVotre code d'activation : ${x.code}\n(valable 48 heures, une seule fois)\n\nOuvrez votre espace et entrez ce code pour voir vos vidéos :\n${BASE}#/activer/${x.ref}/${x.formation}/${x.expire}\n\nL'équipe Perfoventur`}
+function messageCode(x){return `Bonjour ${x.nom},\nVotre paiement pour « ${x.titre} » est confirmé ✅\nRéférence : ${x.ref}\n\nVotre code d'activation : ${x.code}\n(valable 48 heures, une seule fois)\n\nOuvrez votre espace et entrez ce code pour voir vos vidéos :\n${BASE}#/activer/${x.ref}/${x.formation}/${x.expire}/${x.code==='1111'?'c':'n'}\n\nL'équipe Perfoventur`}
 
 function vuePayer(ref,fid,dev){
   const f=TOUTES.find(x=>x.id==fid);if(!f)return go('#/');
@@ -351,8 +351,8 @@ function router(){
   else if(h.startsWith('#/commander/'))vueCommander(h.slice(12));
   else if(h.startsWith('#/ref/'))vueReference(decodeURIComponent(h.slice(6)));
   else if(h.startsWith('#/payer/')){const[r,fid,dev]=h.slice(8).split('/');vuePayer(decodeURIComponent(r),fid,dev);}
-  else if(h.startsWith('#/activer/')){const[r,fid,exp]=h.slice(10).split('/');const l=lire('pv_attente',[]);
-    if(!l.some(a=>a.ref===r))l.push({ref:r,f:fid,exp});ecrire('pv_attente',l);go('#/espace');}
+  else if(h.startsWith('#/activer/')){const[r,fid,exp,m]=h.slice(10).split('/');const l=lire('pv_attente',[]);
+    if(!l.some(a=>a.ref===r))l.push({ref:r,f:fid,exp,m});ecrire('pv_attente',l);go('#/espace');}
   else if(h==='#/mes')vueMes();
   else if(h==='#/espace')vueEspace();
   else vueAccueil();
