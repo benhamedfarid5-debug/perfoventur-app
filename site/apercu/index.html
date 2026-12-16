@@ -217,6 +217,50 @@ body{font-family:"Poppins",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI"
  .carte .titre{font-size:18px;font-weight:600}
  .carte-categorie .titre{font-size:19px;font-weight:600}
 }
+/* Style inspiré du modèle choisi : gris, anthracite et vert clair */
+:root{--fond:#c8cbcf;--carte:#383d43;--carte2:#454b51;--bord:#91ae58;--texte:#f7f8f8;--gris:#c0c5c9;--orange:#a5d34d;--orange2:#b5dc62;--ombre:0 14px 32px rgba(28,32,35,.18)}
+body{font-family:"Poppins",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#c8cbcf;color:#252a2e}
+.haut{background:#383d43;border-bottom:1px solid #4a5056}
+.logo,.logo b{color:#f6f7f8}.logo b{color:#a5d34d}
+.menu a{color:#e2e5e7}
+.menu a:hover,.menu a.on{color:#fff;background:#4a5056}
+.recherche input{background:#454b51;border-color:#555d63;color:#fff}
+.recherche input::placeholder{color:#b8bec3}
+.recherche svg{color:#e0e3e4}
+.puce{color:#f1f2f2;background:#383d43;border-color:#626a70}
+.puce:hover{border-color:#a5d34d;color:#fff}
+.puce.on{background:#a5d34d;border-color:#a5d34d;color:#20251d;box-shadow:0 6px 18px rgba(128,171,54,.25)}
+.entete{min-height:0;padding:22px 0 18px;margin:25px 0 8px;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.entete>div:first-child{max-width:75%}
+.entete .sur-titre{color:#4c6732}
+.entete h1{color:#262b2f;font-weight:600}
+.entete p{color:#4b5257}
+.entete #nb{position:static;color:#354329;background:#edf4df;border-color:#d6e5bd;margin:0 0 4px}
+.hero-art{display:none}
+.carte,.carte-categorie{background:#383d43;border:2px solid #829d50;box-shadow:0 8px 18px rgba(30,34,37,.14)}
+.carte:hover,.carte-categorie:hover{border-color:#a5d34d;box-shadow:0 16px 32px rgba(30,34,37,.22)}
+.carte .titre,.carte-categorie .titre{color:#f7f8f8}
+.carte .resume-cat,.resume-cat{color:#c2c7ca}
+.cat-action{background:#a5d34d;color:#27301e}
+.visuel .cat{background:rgba(56,61,67,.92);color:#c0e778;border-color:rgba(255,255,255,.18)}
+.visuel .aperçu{color:#fff}
+.niv{color:#25301d;background:#c3e485;border-color:#a8ca65}
+.prix{color:#fff}
+.prix del{color:#b8bec3}
+.voir{color:#b7dc65}
+.action-explorer{border-color:#555d63}
+.fenetre{background:#383d43;border-color:#829d50}
+.fenetre h2{color:#fff}
+.fenetre p{color:#c2c7ca}
+.fermer{color:#d2d6d8}
+@media(max-width:560px){
+ .entete{padding:20px 0 14px;margin:22px 0 6px;background:transparent}
+ .entete>div:first-child{max-width:100%}
+ .entete h1{color:#262b2f}
+ .entete p{color:#4b5257}
+ .entete #nb{margin-top:2px}
+ .hero-art{display:none}
+}
 </style>
 </head>
 <body>
