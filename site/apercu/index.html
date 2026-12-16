@@ -42,6 +42,19 @@ a{color:inherit;text-decoration:none}
 .prix{font-weight:800;font-size:16px}.prix del{color:var(--gris);font-weight:500;font-size:13px;margin-left:6px}
 .voir{font-size:13px;font-weight:700;color:var(--orange)}
 .vide,.charge{color:var(--gris);text-align:center;padding:60px 0}
+.niv{display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;color:#fff;background:#ffffff1a;border-radius:6px;padding:3px 8px}
+.prix small{font-size:11px;font-weight:600;color:var(--gris);margin-right:4px}
+.fond{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}
+.fond.ouvert{display:flex}
+.fenetre{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--carte);border:1px solid var(--bord);border-radius:18px}
+.fenetre img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block}
+.fenetre .in{padding:18px 20px 20px}
+.fenetre h2{font-size:20px;font-weight:800;margin:6px 0 4px}
+.fenetre p{color:var(--gris);font-size:14px;margin-bottom:14px}
+.lvl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--bord);border-radius:12px;margin-top:10px;font-weight:600}
+.lvl:hover{border-color:var(--orange)}
+.lvl span{font-weight:800;white-space:nowrap}
+.fermer{float:right;font:inherit;font-size:22px;line-height:1;background:none;border:0;color:var(--gris);cursor:pointer}
 @media(max-width:820px){
  .ligne{flex-wrap:wrap;gap:12px}
  .recherche{order:3;flex-basis:100%;max-width:none}
@@ -64,32 +77,52 @@ a{color:inherit;text-decoration:none}
  <div class="entete"><h1 id="titre">Toutes les formations</h1><span id="nb"></span></div>
  <div class="grille" id="grille"><div class="charge">Chargement…</div></div>
 </main>
+<div class="fond" id="fond"><div class="fenetre" id="fenetre"></div></div>
 <script>
 var NOMS={'langues':'Langues','bureautique':'Bureautique','cao-dao':'CAO / DAO','developpeme':'Développement','infographie':'Infographie','management':'Management','montage-vide':'Montage vidéo','productivite':'Productivité','reconversio':'Reconversion','securite':'Sécurité','soft-skills':'Soft skills','vente-mar':'Vente / Marketing','comptabilite':'Comptabilité'};
-var L=[],cat='',q='';
+var G=[],cat='',q='';
+var NIV='(D[ÉE]BUTANTS?|INITIATION|INTERM[ÉE]DIAIRE|AVANC[ÉE]|EXPERT|PERFECTIONNEMENT|CONFIRM[ÉE])';
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function dec(s){var t=document.createElement('textarea');t.innerHTML=s;return t.value}
-function sans(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function sans(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'")}
+function nom(x){var k=x.split(/ NIVEAU /i)[0];k=k.replace(/\s*\([^)]*\)\s*$/,'');var r=new RegExp('\\s*[-–:]?\\s*'+NIV+'\\s*$','i');k=k.replace(r,'');k=k.replace(r,'');return k.replace(/\s*[-–:]\s*$/,'').trim()}
+function niveau(f,n){var l=f.titre.slice(n.length).replace(/^[\s\-–:]+/,'').replace(/^NIVEAU\s+/i,'').replace(/^\((.*)\)$/,'$1').trim();return l||f.titre}
+function rang(l){l=sans(l);if(/debut|initi|a1/.test(l))return 1;if(/interm|b1/.test(l))return 2;if(/avanc|perfect|c1/.test(l))return 3;if(/expert/.test(l))return 4;return 5}
 function da(n){return Number(n).toLocaleString('fr-FR')+' DA'}
+function pv(f){var p=+f.price||0,s=+f.sale_price||0;return s>0&&s<p?s:p}
 function prix(f){var p=+f.price||0,s=+f.sale_price||0;if(s>0&&s<p)return da(s)+'<del>'+da(p)+'</del>';return p>0?da(p):'Gratuit'}
-function carte(f){return '<a class="carte" href="../#/f/'+f.id+'"><img loading="lazy" src="'+esc(f.img||'')+'" alt=""><div class="corps"><div class="cat">'+esc(NOMS[f.cat]||'Formation')+'</div><div class="titre">'+esc(f.titre)+'</div><div class="bas"><div class="prix">'+prix(f)+'</div><div class="voir">Voir →</div></div></div></a>'}
+function carte(g,i){var f=g.m[0],plus=g.m.length>1;
+ var pr=plus?(function(){var mn=Math.min.apply(null,g.m.map(pv));return mn>0?'<small>dès</small>'+da(mn):'Gratuit'})():prix(f);
+ return '<a class="carte" href="'+(plus?'#':'../#/f/'+f.id)+'" data-i="'+i+'"><img loading="lazy" src="'+esc(f.img||'')+'" alt=""><div class="corps"><div class="cat">'+esc(NOMS[g.cat]||'Formation')+'</div><div class="titre">'+esc(plus?g.nom:f.titre)+'</div>'+(plus?'<span class="niv">'+g.m.length+' niveaux</span>':'')+'<div class="bas"><div class="prix">'+pr+'</div><div class="voir">Voir →</div></div></div></a>'}
+var R=[];
 function afficher(){
  var m=sans(q.trim());
- var R=L.filter(function(f){return (!cat||f.cat===cat)&&(!m||sans(f.titre).indexOf(m)>=0)});
+ R=G.filter(function(g){return (!cat||g.cat===cat)&&(!m||g.m.some(function(f){return sans(f.titre).indexOf(m)>=0}))});
  document.getElementById('titre').textContent=m?'Résultats pour « '+q.trim()+' »':(cat?(NOMS[cat]||cat):'Toutes les formations');
  document.getElementById('nb').textContent=R.length+' formation'+(R.length>1?'s':'');
  document.getElementById('grille').innerHTML=R.length?R.map(carte).join(''):'<div class="vide">Aucune formation trouvée.</div>';
  [].forEach.call(document.querySelectorAll('.puce'),function(b){b.classList.toggle('on',b.dataset.c===cat)});
 }
+function ouvrir(g){
+ document.getElementById('fenetre').innerHTML='<img src="'+esc(g.m[0].img||'')+'" alt=""><div class="in"><button class="fermer" id="fermer" aria-label="Fermer">×</button><div class="cat">'+esc(NOMS[g.cat]||'Formation')+'</div><h2>'+esc(g.nom)+'</h2><p>Choisissez votre niveau :</p>'+g.m.map(function(f){return '<a class="lvl" href="../#/f/'+f.id+'">'+esc(f.niv)+'<span>'+prix(f)+'</span></a>'}).join('')+'</div>';
+ document.getElementById('fond').classList.add('ouvert');
+}
+function fermer(){document.getElementById('fond').classList.remove('ouvert')}
+document.getElementById('fond').onclick=function(e){if(e.target.id==='fond'||e.target.id==='fermer')fermer()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer()});
+document.getElementById('grille').onclick=function(e){var a=e.target.closest('.carte');if(!a)return;var g=R[+a.dataset.i];if(g&&g.m.length>1){e.preventDefault();ouvrir(g)}};
 function page(n){return fetch('https://perfoventur.com/wp-json/tutor/v1/courses?paged='+n).then(function(r){return r.json()}).then(function(j){return j.data})}
 page(1).then(function(p1){
  var t=[p1];for(var i=2;i<=p1.total_page;i++)t.push(page(i));
  return Promise.all(t);
 }).then(function(pages){
- var vus={};
+ var vus={},L=[];
  pages.forEach(function(p){p.posts.forEach(function(f){if(vus[f.ID])return;vus[f.ID]=1;var c=(f.course_category||[])[0]||{};L.push({id:f.ID,titre:dec(f.post_title),img:f.thumbnail_url,cat:c.slug||'',price:f.price,sale_price:f.sale_price})})});
  L.sort(function(a,b){return b.id-a.id});
- var nbc={};L.forEach(function(f){nbc[f.cat]=(nbc[f.cat]||0)+1});
+ var idx={};
+ L.forEach(function(f){var n=nom(f.titre),k=sans(n)+'|'+f.cat;if(!idx[k]){idx[k]={nom:n,cat:f.cat,m:[]};G.push(idx[k])}f.niv=niveau(f,n);idx[k].m.push(f)});
+ G.forEach(function(g){g.m.sort(function(a,b){return rang(a.niv)-rang(b.niv)})});
+ var nbc={};G.forEach(function(g){nbc[g.cat]=(nbc[g.cat]||0)+1});
  var cats=Object.keys(nbc).filter(function(c){return c&&NOMS[c]}).sort(function(a,b){return nbc[b]-nbc[a]});
  document.getElementById('puces').innerHTML='<button class="puce" data-c="">Toutes</button>'+cats.map(function(c){return '<button class="puce" data-c="'+c+'">'+esc(NOMS[c])+'</button>'}).join('');
  document.getElementById('puces').onclick=function(e){var b=e.target.closest('.puce');if(!b)return;cat=b.dataset.c;afficher()};
