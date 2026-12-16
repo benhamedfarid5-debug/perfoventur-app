@@ -447,15 +447,85 @@ body{
 .pied-liens a:hover{color:#a5d34d}
 .pied-bas{display:flex;justify-content:space-between;gap:16px;padding:16px 24px 20px;border-top:1px solid rgba(255,255,255,.12);color:#b6bcc0;font-size:12px;font-weight:300}
 @media(max-width:680px){.pied{margin-top:52px}.pied-haut{align-items:flex-start;flex-direction:column;gap:24px;padding:30px 24px 26px}.pied-liens{justify-content:flex-start;gap:12px 22px}.pied-bas{flex-direction:column;gap:6px;padding:14px 24px 18px}}
+
+.accueil-hero,.apropos,.services{scroll-margin-top:92px}
+.accueil-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 12% 10%,rgba(165,211,77,.18),transparent 40%),linear-gradient(125deg,rgba(255,255,255,.45),rgba(191,200,194,.28));border-bottom:1px solid rgba(55,63,60,.1)}
+.accueil-interieur{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.75fr);align-items:center;gap:clamp(32px,6vw,84px);padding:74px 24px 78px}
+.accueil-kicker,.section-kicker{display:flex;align-items:center;gap:10px;color:#4d7439;font-size:12px;font-weight:500;letter-spacing:.12em}
+.accueil-kicker span{width:8px;height:8px;border-radius:50%;background:#a5d34d;box-shadow:0 0 0 5px rgba(165,211,77,.18)}
+.accueil-texte h1{max-width:760px;margin-top:22px;color:#30373a;font-family:"Poppins",system-ui,sans-serif;font-size:clamp(36px,5vw,62px);font-weight:300;letter-spacing:-.055em;line-height:1.1}
+.accueil-resume{max-width:650px;margin-top:20px;color:#555f60;font-size:17px;font-weight:300;line-height:1.75}
+.accueil-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:30px}
+.accueil-bouton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 21px;border-radius:9px;background:#3b3f44;color:#fff;font-size:14px;font-weight:400;transition:transform .2s,background .2s}
+.accueil-bouton:hover{transform:translateY(-2px);background:#2f3438}
+.accueil-lien{color:#426f35;font-size:14px;font-weight:500;text-decoration:underline;text-decoration-color:rgba(66,111,53,.35);text-underline-offset:5px}
+.accueil-panneau{position:relative;min-height:280px;padding:32px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:linear-gradient(145deg,#41474d,#343a40);color:#f4f5f5;box-shadow:0 18px 40px rgba(29,39,36,.15)}
+.accueil-panneau:after{content:"";position:absolute;top:20px;right:20px;width:70px;height:70px;border:1px solid rgba(165,211,77,.26);border-radius:50%;box-shadow:0 0 0 12px rgba(165,211,77,.05),0 0 0 25px rgba(165,211,77,.035)}
+.accueil-panneau-label{color:#a5d34d;font-size:11px;font-weight:400;letter-spacing:.1em}
+.accueil-panneau h2{max-width:300px;margin-top:36px;font-family:"Poppins",system-ui,sans-serif;font-size:30px;font-weight:300;line-height:1.2}
+.accueil-panneau p{max-width:360px;margin-top:12px;color:#d1d5d6;font-size:14px;font-weight:300;line-height:1.7}
+.accueil-panneau-ligne{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.accueil-panneau-ligne span{padding:7px 10px;border:1px solid rgba(165,211,77,.22);border-radius:999px;color:#eaf2e1;font-size:11px;font-weight:300}
+.apropos{padding:58px 0 60px;border-bottom:1px solid rgba(55,63,60,.1)}
+.apropos-interieur{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:50px}
+.apropos h2,.services h2{max-width:540px;margin-top:12px;color:#30373a;font-family:"Poppins",system-ui,sans-serif;font-size:clamp(28px,3.5vw,42px);font-weight:300;letter-spacing:-.04em;line-height:1.2}
+.apropos-interieur>p{color:#50595a;font-size:16px;font-weight:300;line-height:1.85}
+.services{padding:68px 0 74px}
+.services-entete{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:26px}
+.services-entete>p{max-width:420px;color:#596262;font-size:15px;font-weight:300;line-height:1.7}
+.services-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.service-carte{min-height:206px;padding:23px 23px 25px;border:1px solid #50575d;border-top:2px solid #a5d34d;border-radius:13px;background:#3b3f44;color:#f5f6f7;box-shadow:0 8px 20px rgba(22,29,28,.08)}
+.service-index{color:#a5d34d;font-size:10px;font-weight:400;letter-spacing:.12em}
+.service-carte h3{margin-top:14px;font-family:"Poppins",system-ui,sans-serif;font-size:18px;font-weight:400;letter-spacing:-.02em;line-height:1.35}
+.service-carte p{margin-top:10px;color:#d0d4d6;font-size:14px;font-weight:300;line-height:1.65}
+#catalogue{scroll-margin-top:92px}
+@media(max-width:900px){.accueil-interieur{grid-template-columns:minmax(0,1fr) minmax(250px,.8fr);gap:28px;padding-top:56px;padding-bottom:60px}.services-grille{grid-template-columns:repeat(2,minmax(0,1fr))}.apropos-interieur{gap:30px}}
+@media(max-width:680px){.accueil-interieur{grid-template-columns:1fr;padding-top:44px;padding-bottom:46px}.accueil-texte h1{font-size:clamp(34px,10vw,48px)}.accueil-resume{font-size:16px}.accueil-panneau{min-height:0;padding:25px}.accueil-panneau h2{margin-top:24px}.apropos{padding:44px 0}.apropos-interieur{grid-template-columns:1fr;gap:16px}.apropos-interieur>p{font-size:15px}.services{padding:48px 0}.services-entete{display:block}.services-entete>p{margin-top:14px}.services-grille{grid-template-columns:1fr;gap:12px}.service-carte{min-height:0;padding:20px}.service-carte h3{font-size:17px}}
 </style>
 </head>
 <body>
 <header class="haut"><div class="boite ligne">
- <a class="logo" href="#">PERFO<b>VENTUR</b></a>
+ <a class="logo" href="#accueil">PERFO<b>VENTUR</b></a>
  <label class="recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Rechercher une formation…"></label>
- <nav class="menu"><a class="on" href="#">Accueil</a><a href="#" id="lienCats">Catégories</a><a href="../#/mes">Mes formations</a><a href="../#/espace">Mon espace</a></nav>
+ <nav class="menu"><a class="on" href="#accueil">Accueil</a><a href="#services">Nos services</a><a href="#catalogue" id="lienCats">Formations</a><a href="../#/mes">Mes formations</a><a href="../#/espace">Mon espace</a></nav>
 </div></header>
-<main class="boite">
+
+<section class="accueil-hero" id="accueil">
+ <div class="boite accueil-interieur">
+  <div class="accueil-texte">
+   <p class="accueil-kicker"><span></span> MARKETING · FORMATION · SOLUTIONS NUMÉRIQUES</p>
+   <h1>Des compétences et des outils pour faire avancer votre entreprise.</h1>
+   <p class="accueil-resume">Perfoventur accompagne les entreprises et les entrepreneurs avec des formations, du conseil et des solutions numériques adaptées à leurs besoins.</p>
+   <div class="accueil-actions"><a class="accueil-bouton" href="#services">Découvrir nos services</a><a class="accueil-lien" href="#catalogue">Parcourir les formations</a></div>
+  </div>
+  <aside class="accueil-panneau">
+   <span class="accueil-panneau-label">L’ACCOMPAGNEMENT PERFOVENTUR</span>
+   <h2>De la réflexion à l’action.</h2>
+   <p>Formation, conseil, développement commercial et outils digitaux : un même partenaire pour vos projets.</p>
+   <div class="accueil-panneau-ligne"><span>Formation</span><span>Conseil</span><span>Solutions digitales</span></div>
+  </aside>
+ </div>
+</section>
+<section class="apropos" id="apropos">
+ <div class="boite apropos-interieur">
+  <div><p class="section-kicker">QUI SOMMES-NOUS ?</p><h2>Un partenaire pour développer votre activité.</h2></div>
+  <p>Perfoventur est une entreprise de marketing, de formation et de conseil. Nous aidons les entreprises à renforcer les compétences de leurs équipes, à mieux organiser leur activité et à développer leurs ventes grâce à des solutions concrètes.</p>
+ </div>
+</section>
+<section class="services" id="services">
+ <div class="boite">
+  <div class="services-entete"><div><p class="section-kicker">NOS DOMAINES D’INTERVENTION</p><h2>Des services pensés pour vos projets.</h2></div><p>De la formation aux outils numériques, nous vous accompagnons selon les besoins de votre entreprise.</p></div>
+  <div class="services-grille">
+   <article class="service-carte"><span class="service-index">FORMATION</span><h3>Formations professionnelles</h3><p>Des formations en ligne ou directement dans les locaux de votre entreprise, adaptées aux besoins de vos équipes.</p></article>
+   <article class="service-carte"><span class="service-index">MARKETING</span><h3>Marketing & stratégie</h3><p>Des conseils et des actions pour mieux positionner vos offres et développer la visibilité de votre activité.</p></article>
+   <article class="service-carte"><span class="service-index">CONSEIL</span><h3>Consulting & audit d’entreprise</h3><p>Une analyse de vos besoins et de votre organisation pour dégager des pistes d’amélioration adaptées.</p></article>
+   <article class="service-carte"><span class="service-index">DÉVELOPPEMENT</span><h3>Accompagnement commercial</h3><p>Un appui pour organiser la prospection, le suivi client et le développement de vos ventes.</p></article>
+   <article class="service-carte"><span class="service-index">PRÉSENCE EN LIGNE</span><h3>Sites internet & logos</h3><p>La création de sites web et de logos cohérents avec votre activité et votre identité.</p></article>
+   <article class="service-carte"><span class="service-index">OUTILS NUMÉRIQUES</span><h3>Gestion & distribution</h3><p>Des logiciels de gestion et des applications de distribution pour soutenir vos opérations au quotidien.</p></article>
+  </div>
+ </div>
+</section>
+<main id="catalogue" class="boite">
  <div class="puces" id="puces"></div>
  <div class="entete"><div><div class="sur-titre">CATALOGUE PERFOVENTUR</div><h1 id="titre">Explorez par catégorie</h1><p id="description">Choisissez un domaine pour découvrir les formations et leurs images.</p></div><span id="nb"></span><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 360 270" role="presentation"><defs><linearGradient id="capTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fff4"/><stop offset=".48" stop-color="#b5e9bd"/><stop offset="1" stop-color="#73bf8c"/></linearGradient><linearGradient id="capBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9dfba"/><stop offset=".48" stop-color="#eff3dd"/><stop offset="1" stop-color="#62a977"/></linearGradient><linearGradient id="capTassel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efb4cf"/><stop offset="1" stop-color="#b976a5"/></linearGradient><filter id="capShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="10"/></filter></defs><ellipse cx="184" cy="223" rx="108" ry="17" fill="#214e35" opacity=".2" filter="url(#capShadow)"/><path d="M101 99h166l-14 91c-42 35-95 35-138 0z" fill="url(#capBase)"/><path d="M42 87 177 30l137 57-136 65z" fill="url(#capTop)" stroke="#d9f4d9" stroke-width="2"/><path d="M42 87c34-24 67-34 103-34 14 0 26 1 37 4" fill="none" stroke="url(#capTassel)" stroke-width="4" stroke-linecap="round"/><circle cx="184" cy="57" r="7" fill="#6aa77a"/><path d="M43 89v74" fill="none" stroke="url(#capTassel)" stroke-width="3"/><circle cx="43" cy="165" r="5" fill="#d28caf"/><path d="M39 170v45m4-43v44m4-45v44" fill="none" stroke="url(#capTassel)" stroke-width="3" stroke-linecap="round"/></svg></div></div>
  <div class="grille" id="grille"><div class="charge">Chargement…</div></div>
@@ -463,11 +533,11 @@ body{
 <footer class="pied">
  <div class="boite pied-haut">
   <div class="pied-marque">
-   <a class="pied-logo" href="#">PERFO<span>VENTUR</span></a>
-   <p>Des formations pour développer vos compétences et avancer à votre rythme.</p>
+   <a class="pied-logo" href="#accueil">PERFO<span>VENTUR</span></a>
+   <p>Marketing, formation et solutions numériques pour les entreprises.</p>
   </div>
   <nav class="pied-liens" aria-label="Navigation de pied de page">
-   <a href="#">Accueil</a><a href="#lienCats">Catégories</a><a href="../#/mes">Mes formations</a><a href="../#/espace">Mon espace</a>
+   <a href="#accueil">Accueil</a><a href="#services">Nos services</a><a href="#catalogue" id="pied-catalogue">Formations</a><a href="../#/mes">Mes formations</a><a href="../#/espace">Mon espace</a>
   </nav>
  </div>
  <div class="boite pied-bas"><span>© <span id="annee-pied"></span> Perfoventur</span><span>Formations en ligne</span></div>
