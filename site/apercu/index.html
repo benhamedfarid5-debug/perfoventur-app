@@ -6,7 +6,7 @@
 <title>Perfoventur – Formations en ligne</title>
 <meta name="theme-color" content="#0B1220">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--fond:#08111f;--carte:#101c2f;--carte2:#142238;--bord:#23344e;--texte:#f3f6fb;--gris:#9aabc1;--orange:#f28c28;--orange2:#ffad57;--ombre:0 16px 48px rgba(0,0,0,.25)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -191,6 +191,32 @@ body{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Seg
  .haut{background:rgba(255,255,255,.94)}
  .puce.on{color:#fff}
 }
+/* Fond vert inspiré de la référence et typographie Poppins */
+body{font-family:"Poppins",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(112deg,#e3eddc 0%,#c4dcbe 30%,#78bd88 66%,#34794f 100%);background-attachment:fixed;color:#20342a}
+.logo,.entete h1,.titre,.fenetre h2{font-family:"Poppins",system-ui,sans-serif}
+.entete{position:relative;isolation:isolate;min-height:260px;padding:43px 38px;margin:28px 0 10px;border-radius:28px;overflow:hidden;background:linear-gradient(110deg,#d2e4c8 0%,#a6d5a7 44%,#348052 100%);box-shadow:0 18px 48px rgba(34,77,48,.16)}
+.entete>div:first-child{position:relative;z-index:2;max-width:62%}
+.entete .sur-titre{color:#315f3c}
+.entete h1{font-weight:600;letter-spacing:-1.2px;line-height:1.18;color:#1b3526}
+.entete p{color:#315b3b;font-size:16px;line-height:1.65}
+.entete #nb{position:absolute;z-index:3;right:24px;top:22px;margin:0;color:#315b3b;background:rgba(255,255,255,.68);border-color:rgba(255,255,255,.75)}
+.hero-art{position:absolute;z-index:1;right:7%;bottom:-35px;width:min(39%,410px);height:112%;display:grid;place-items:center;pointer-events:none}
+.hero-art svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 20px rgba(29,79,47,.18))}
+.titre{font-weight:600;letter-spacing:-.2px}
+.carte-categorie .titre{font-size:20px;font-weight:600}
+.carte .titre{font-size:19px;font-weight:600}
+.menu a,.puce{font-family:"Poppins",system-ui,sans-serif}
+@media(max-width:1000px){.entete{min-height:250px}.entete>div:first-child{max-width:70%}.hero-art{right:2%;width:38%}}
+@media(max-width:560px){
+ .entete{min-height:300px;padding:27px 21px 142px;margin:21px 0 8px;border-radius:23px;background:linear-gradient(150deg,#d2e4c8 0%,#9fd0a3 48%,#4c9866 100%)}
+ .entete>div:first-child{max-width:100%;z-index:2}
+ .entete h1{font-size:30px;font-weight:600;letter-spacing:-.7px;line-height:1.2;max-width:310px}
+ .entete p{font-size:15px;line-height:1.65;max-width:310px}
+ .entete #nb{top:16px;right:14px;font-size:11px;padding:7px 9px}
+ .hero-art{right:-1%;bottom:-48px;width:70%;height:205px;opacity:.75}
+ .carte .titre{font-size:18px;font-weight:600}
+ .carte-categorie .titre{font-size:19px;font-weight:600}
+}
 </style>
 </head>
 <body>
@@ -201,7 +227,7 @@ body{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Seg
 </div></header>
 <main class="boite">
  <div class="puces" id="puces"></div>
- <div class="entete"><div><div class="sur-titre">CATALOGUE PERFOVENTUR</div><h1 id="titre">Explorez par catégorie</h1><p id="description">Choisissez un domaine pour découvrir les formations et leurs images.</p></div><span id="nb"></span></div>
+ <div class="entete"><div><div class="sur-titre">CATALOGUE PERFOVENTUR</div><h1 id="titre">Explorez par catégorie</h1><p id="description">Choisissez un domaine pour découvrir les formations et leurs images.</p></div><span id="nb"></span><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 360 270" role="presentation"><defs><linearGradient id="capTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fff4"/><stop offset=".48" stop-color="#b5e9bd"/><stop offset="1" stop-color="#73bf8c"/></linearGradient><linearGradient id="capBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9dfba"/><stop offset=".48" stop-color="#eff3dd"/><stop offset="1" stop-color="#62a977"/></linearGradient><linearGradient id="capTassel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efb4cf"/><stop offset="1" stop-color="#b976a5"/></linearGradient><filter id="capShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="10"/></filter></defs><ellipse cx="184" cy="223" rx="108" ry="17" fill="#214e35" opacity=".2" filter="url(#capShadow)"/><path d="M101 99h166l-14 91c-42 35-95 35-138 0z" fill="url(#capBase)"/><path d="M42 87 177 30l137 57-136 65z" fill="url(#capTop)" stroke="#d9f4d9" stroke-width="2"/><path d="M42 87c34-24 67-34 103-34 14 0 26 1 37 4" fill="none" stroke="url(#capTassel)" stroke-width="4" stroke-linecap="round"/><circle cx="184" cy="57" r="7" fill="#6aa77a"/><path d="M43 89v74" fill="none" stroke="url(#capTassel)" stroke-width="3"/><circle cx="43" cy="165" r="5" fill="#d28caf"/><path d="M39 170v45m4-43v44m4-45v44" fill="none" stroke="url(#capTassel)" stroke-width="3" stroke-linecap="round"/></svg></div></div>
  <div class="grille" id="grille"><div class="charge">Chargement…</div></div>
 </main>
 <div class="fond" id="fond"><div class="fenetre" id="fenetre"></div></div>
