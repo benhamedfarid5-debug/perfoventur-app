@@ -191,7 +191,9 @@ const BASE=location.origin+location.pathname;
 const codeDe=ref=>{let h=7;for(const ch of ref+'|perfoventur')h=(h*31+ch.charCodeAt(0))>>>0;return String(100000+h%900000)};
 const numIntl=(t,pays)=>{let d=String(t).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);
   if(pays==='DZ'&&d.startsWith('0'))d='213'+d.slice(1);else if(pays==='FR'&&d.startsWith('0'))d='33'+d.slice(1);else if(pays==='BE'&&d.startsWith('0'))d='32'+d.slice(1);
-  else if(pays==='CA'&&d.length===10)d='1'+d;return d};
+  else if(pays==='CA'&&d.length===10)d='1'+d;
+  else if(d.length===10&&/^[2-9]/.test(d))d='1'+d; /* numéro Canada / États-Unis sans indicatif */
+  return d};
 const PRIX={DZD:f=>f.prix?f.prix.toLocaleString('fr-FR')+' DA':'Gratuit',EUR:()=>'Prix à définir',USD:()=>'Prix à définir'};
 
 /* ===== Compte (démonstration, en attente du raccordement au site) ===== */
@@ -302,7 +304,7 @@ function vueReference(ref){
   barre('Commande envoyée');
   const msg=messageCommande(c);
   $('#contenu').innerHTML=DEMO+`<div class="bloc" style="text-align:center"><h2>Votre référence de commande</h2><div class="ref">${esc(c.ref)}</div>
-   <p style="font-size:14px;color:var(--gris)">${c.notifie?'✅ Votre commande a bien été envoyée à Perfoventur. Un conseiller va vous contacter.':'Votre commande est enregistrée. Envoyez-nous ce message pour la finaliser :'}</p></div>
+   <p style="font-size:14px;color:var(--gris)">${c.notifie?'✅ Votre commande a bien été envoyée à Perfoventur. Un conseiller va vous contacter.':'Votre commande est enregistrée. Envoyez-nous ce message pour la finaliser :'}${c.lienEnvoye?'<br>✅ Le lien de paiement vous a été envoyé sur WhatsApp.':'<br>⚠️ Le lien de paiement n\'a pas pu être envoyé sur WhatsApp ('+esc(numIntl(c.tel,c.pays))+').'}</p></div>
    <div class="bloc"><pre style="white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.6" id="msg"></pre>
    <div class="boutons2"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">WhatsApp</a>
    <a class="sms" href="sms:+${WHATSAPP}?body=${encodeURIComponent(msg)}">SMS</a></div>
