@@ -6,7 +6,7 @@
 <title>Perfoventur – Formations en ligne</title>
 <meta name="theme-color" content="#0B1220">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--fond:#08111f;--carte:#101c2f;--carte2:#142238;--bord:#23344e;--texte:#f3f6fb;--gris:#9aabc1;--orange:#f28c28;--orange2:#ffad57;--ombre:0 16px 48px rgba(0,0,0,.25)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -277,6 +277,42 @@ body{font-family:"Poppins",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI"
  .carte .bas{align-items:flex-start;flex-direction:column;gap:7px;padding-top:0}
  .carte .prix{font-size:16px}
  .carte .voir{font-size:12px;padding:6px 9px}
+}
+/* Poppins plus fine et rythme plus aéré */
+body{font-weight:400;line-height:1.7}
+.entete{margin:34px 0 18px;padding:25px 0 20px}
+.entete h1{font-weight:400;letter-spacing:-.55px;line-height:1.25}
+.entete p{font-weight:300;line-height:1.8}
+.menu a,.puce{font-weight:500}
+.grille{gap:26px 24px;padding-top:28px;padding-bottom:70px}
+.grille.categories{gap:18px}
+.carte-categorie{min-height:110px;padding:16px 17px;gap:16px}
+.carte-categorie .titre{font-weight:500;line-height:1.42}
+.carte-categorie .resume-cat{font-weight:400;line-height:1.6}
+.carte .corps{padding:20px 20px 19px;gap:14px}
+.carte .titre{font-weight:500;line-height:1.48}
+.carte .bas{padding-top:7px;gap:14px}
+.carte .prix{font-weight:600}
+.carte .voir{font-weight:500;line-height:1.3}
+.prix,.entete #nb{font-weight:600}
+@media(max-width:1000px){
+ .grille{gap:22px}
+ .grille.categories{gap:16px}
+}
+@media(max-width:560px){
+ .entete{margin:28px 0 14px;padding:19px 0 15px}
+ .entete h1{font-weight:400;line-height:1.28}
+ .entete p{font-weight:300;line-height:1.75}
+ .grille{gap:18px;padding-top:23px;padding-bottom:58px}
+ .grille.categories{gap:13px}
+ .carte-categorie{min-height:98px;padding:14px 15px;gap:14px}
+ .carte-categorie .titre{font-weight:500}
+ .carte-categorie .resume-cat{font-weight:400}
+ .carte .corps{padding:15px 15px;gap:10px}
+ .carte .titre{font-size:17px;font-weight:500;line-height:1.45}
+ .carte .bas{gap:8px;padding-top:2px}
+ .carte .prix{font-weight:600}
+ .carte .voir{font-weight:500}
 }
 </style>
 </head>
