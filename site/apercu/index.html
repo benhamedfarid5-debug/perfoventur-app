@@ -133,6 +133,36 @@ body{font-size:16px;line-height:1.55}
  .prix{font-size:18px}
  .voir{font-size:14px}
 }
+/* Liste de catégories et cartes compactes pour mobile */
+.grille.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.carte-categorie{display:grid;grid-template-columns:76px minmax(0,1fr) 34px;align-items:center;gap:14px;padding:13px 15px;min-height:102px;border-radius:16px}
+.cat-thumb{position:relative;display:block;width:76px;height:76px;overflow:hidden;border-radius:13px;background:var(--carte2)}
+.cat-thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.cat-thumb .visuel-fallback{border-radius:13px}
+.cat-copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.carte-categorie .titre{font-size:20px;line-height:1.2}
+.carte-categorie .resume-cat{font-size:13px}
+.cat-action{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(242,140,40,.12);color:var(--orange2);font-size:21px;font-weight:700;transition:transform .2s,background .2s}
+.carte-categorie:hover .cat-action{transform:translateX(3px);background:rgba(242,140,40,.22)}
+@media(max-width:1000px){.grille.categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ .grille.categories{grid-template-columns:1fr;gap:10px}
+ .carte-categorie{grid-template-columns:66px minmax(0,1fr) 32px;gap:12px;padding:11px 13px;min-height:88px}
+ .cat-thumb{width:66px;height:66px;border-radius:12px}
+ .carte-categorie .titre{font-size:19px;line-height:1.2}
+ .carte-categorie .resume-cat{font-size:13px}
+ .carte{flex-direction:row;min-height:132px}
+ .carte .visuel{width:38%;min-width:38%;max-width:38%;flex:0 0 38%;aspect-ratio:auto;min-height:132px}
+ .carte .visuel img{height:100%;position:absolute;inset:0}
+ .carte .corps{width:62%;min-width:0;padding:12px 13px;gap:7px}
+ .carte .titre{font-size:17px;line-height:1.28;-webkit-line-clamp:3}
+ .carte .visuel .cat{left:8px;top:8px;font-size:9px;padding:4px 7px}
+ .carte .visuel .aperçu{right:8px;bottom:8px;font-size:11px}
+ .carte .niv{font-size:10px;padding:4px 7px}
+ .carte .bas{align-items:flex-start;flex-direction:column;gap:3px;padding-top:4px}
+ .carte .prix{font-size:16px}
+ .carte .voir{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -165,17 +195,17 @@ function carte(g,i){var f=g.m[0],plus=g.m.length>1,catNom=NOMS[g.cat]||g.cat||'F
  return '<a class="carte" href="'+(plus?'#':'../#/f/'+f.id)+'" data-i="'+i+'" aria-label="Voir l’aperçu de '+esc(nomFormation)+'"><div class="visuel"><img loading="lazy" src="'+esc(f.img||'')+'" alt="'+esc(nomFormation)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="visuel-fallback" hidden><span class="symbole" aria-hidden="true">✦</span><span>'+esc(catNom)+'</span></div><span class="cat">'+esc(catNom)+'</span><span class="aperçu"><span aria-hidden="true">↗</span> Aperçu</span></div><div class="corps"><div class="titre">'+esc(nomFormation)+'</div>'+(plus?'<span class="niv">'+g.m.length+' niveaux</span>':'')+'<div class="bas"><div class="prix">'+pr+'</div><div class="voir">Voir la formation →</div></div></div></a>'}
 function carteCategorie(c,liste){
  var g=liste[0],f=g.m[0],label=NOMS[c]||c||"Formation";
- return "<button type='button' class='carte-categorie' data-cat='"+esc(c)+"'>"+
- "<span class='visuel'><img loading='lazy' src='"+esc(f.img||"")+"' alt='' onerror=\"this.hidden=true;this.nextElementSibling.hidden=false\">"+
- "<span class='visuel-fallback' hidden><span class='symbole' aria-hidden='true'>✦</span><span>"+esc(label)+"</span></span>"+
- "<span class='cat'>Explorer</span><span class='aperçu'>Découvrir les cours</span></span>"+
- "<span class='corps'><span class='titre'>"+esc(label)+"</span>"+
- "<span class='resume-cat'>"+liste.length+" formations disponibles</span>"+
- "<span class='action-explorer'>Voir les formations <span aria-hidden='true'>→</span></span></span></button>";
+ return "<button type='button' class='carte-categorie' data-cat='"+esc(c)+"' aria-label='Ouvrir la catégorie "+esc(label)+"'>"+
+ "<span class='cat-thumb'><img loading='lazy' src='"+esc(f.img||"")+"' alt='' onerror=\"this.hidden=true;this.nextElementSibling.hidden=false\">"+
+ "<span class='visuel-fallback' hidden><span class='symbole' aria-hidden='true'>✦</span></span></span>"+
+ "<span class='cat-copy'><span class='titre'>"+esc(label)+"</span>"+
+ "<span class='resume-cat'>"+liste.length+" formations</span></span>"+
+ "<span class='cat-action' aria-hidden='true'>→</span></button>";
 }
 var R=[];
 function afficher(){
  var m=sans(q.trim());
+ document.getElementById('grille').classList.toggle('categories',!cat&&!m);
  R=G.filter(function(g){return (!cat||g.cat===cat)&&(!m||g.m.some(function(f){return sans(f.titre).indexOf(m)>=0}))});
  var groupes={};
  G.forEach(function(g){if(!groupes[g.cat])groupes[g.cat]=[];groupes[g.cat].push(g)});
