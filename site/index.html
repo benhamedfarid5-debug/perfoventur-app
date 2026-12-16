@@ -297,6 +297,8 @@ function vueCommander(id){
     ecrire('pv_commandes',cmds);go('#/ref/'+ref);};
 }
 
+function messagePaiement(c){return `Bonjour ${c.nom},\nMerci pour votre commande ${c.ref}\nFormation : ${c.titre}\nPrix : ${c.prix}\n\nChoisissez votre moyen de paiement (carte, virement ou espèces) ici :\n${BASE}#/payer/${c.ref}/${c.formation}/${c.devise}\n\nL'équipe Perfoventur`}
+
 function messageCommande(c){return `Bonjour Perfoventur,\nJe souhaite commander la formation : ${c.titre}\nPrix : ${c.prix} (${c.devise})\nPaiement : ${c.moyen}\nRéférence : ${c.ref}\nNom : ${c.nom}\nTéléphone : ${c.tel}\nE-mail : ${c.mail}${c.mob?'\nMobile pour le code SMS : '+c.mob:''}`}
 
 function vueReference(ref){
@@ -304,13 +306,15 @@ function vueReference(ref){
   barre('Commande envoyée');
   const msg=messageCommande(c);
   $('#contenu').innerHTML=DEMO+`<div class="bloc" style="text-align:center"><h2>Votre référence de commande</h2><div class="ref">${esc(c.ref)}</div>
-   <p style="font-size:14px;color:var(--gris)">${c.notifie?'✅ Votre commande a bien été envoyée à Perfoventur. Un conseiller va vous contacter.':'Votre commande est enregistrée. Envoyez-nous ce message pour la finaliser :'}${c.lienEnvoye?'<br>✅ Le lien de paiement vous a été envoyé sur WhatsApp.':'<br>⚠️ Le lien de paiement n\'a pas pu être envoyé sur WhatsApp ('+esc(numIntl(c.tel,c.pays))+').'}</p></div>
+   <p style="font-size:14px;color:var(--gris)">${c.notifie?'✅ Votre commande a bien été envoyée à Perfoventur. Un conseiller va vous contacter.':'Votre commande est enregistrée. Envoyez-nous ce message pour la finaliser :'}${c.lienEnvoye?'<br>✅ Le lien de paiement vous a été envoyé sur WhatsApp.':'<br>Perfoventur va vous envoyer le lien de paiement sur WhatsApp.'}</p></div>
    <div class="bloc"><pre style="white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.6" id="msg"></pre>
    <div class="boutons2"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">WhatsApp</a>
    <a class="sms" href="sms:+${WHATSAPP}?body=${encodeURIComponent(msg)}">SMS</a></div>
    <button class="second" id="btnCopier">Copier le message</button></div>
    <div class="bloc"><h2>Espace administrateur (démonstration)</h2>
    <p style="font-size:13px;color:var(--gris);margin-bottom:8px">Sur le vrai site, c'est l'administrateur qui confirme le paiement dans WordPress.</p>
+   ${c.lienEnvoye?'<p style="font-size:13px;margin-bottom:8px">✅ Lien de paiement déjà envoyé automatiquement au client.</p>':''}<a class="bouton" style="background:#25D366;margin-top:0" target="_blank" rel="noopener" href="https://wa.me/${numIntl(c.tel,c.pays)}?text=${encodeURIComponent(messagePaiement(c))}">1. Envoyer le lien de paiement au client</a>
+   <p style="font-size:13px;color:var(--gris);margin:14px 0 6px">2. Quand le client a payé :</p>
    <button class="second" id="btnConfirmer">${c.code?'Code : '+c.code:'Confirmer le paiement et créer le code'}</button>
    <div id="envoiCode"></div></div>`;
   $('#msg').textContent=msg;
