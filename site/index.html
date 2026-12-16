@@ -340,7 +340,11 @@ function vuePayer(ref,fid,dev){
   <h2 style="margin-top:18px">Choisissez votre moyen de paiement</h2>
   <div class="bloc"><h2>💳 Carte bancaire</h2><p style="font-size:14px;color:var(--gris);line-height:1.6">${dev==='DZD'?'Carte CIB ou Edahabia, paiement sécurisé SATIM.':'Visa ou Mastercard.'}</p><a class="bouton" href="https://perfoventur.com/abonnement-promo/" target="_blank" rel="noopener">Payer par carte</a></div>
   <div class="bloc"><h2>🏦 Virement</h2><p style="font-size:14px;color:var(--gris);line-height:1.6">Un conseiller vous envoie les coordonnées bancaires. Indiquez la référence ${esc(ref)} dans votre virement.</p><a class="second" target="_blank" rel="noopener" href="${wa('Bonjour, je souhaite payer par virement la commande '+ref)}">Recevoir les coordonnées bancaires</a></div>
-  ${true?`<div class="bloc"><h2>💵 Paiement à la remise du code d'activation</h2><div class="note">Un conseiller vous contactera pour finaliser votre commande. Après confirmation de votre règlement, vous recevrez votre code d'activation par SMS ou WhatsApp.</div><a class="second" target="_blank" rel="noopener" href="${wa('Bonjour, je choisis le paiement à la remise du code pour la commande '+ref)}">Choisir ce mode de paiement</a></div>`:''}`;
+  ${true?`<div class="bloc"><h2>💵 Paiement à la remise du code d'activation</h2><div class="note">Un conseiller vous contactera pour finaliser votre commande. Après confirmation de votre règlement, vous recevrez votre code d'activation par SMS ou WhatsApp.</div><div class="champ" style="margin-top:10px"><label>Votre numéro de mobile (pour recevoir le code par SMS)</label><input id="cashTel" type="tel" placeholder="0560 00 00 00"></div><div class="erreur" id="cashErr"></div><button class="bouton" id="btnCash">Choisir le paiement en espèces</button></div>`:''}`;
+  const bc=$('#btnCash');if(bc){$('#cashTel').oninput=()=>$('#cashErr').textContent='';
+    bc.onclick=()=>{const n=$('#cashTel').value.trim();if(n.replace(/\D/g,'').length<9){$('#cashErr').textContent='Entrez un numéro de mobile valide.';return}
+      window.open(wa(`Bonjour Perfoventur,\nJe choisis le paiement en espèces (à la remise du code) pour la commande ${ref}.\nMon mobile pour recevoir le code par SMS : ${n}`),'_blank');
+      bc.textContent='✅ Demande envoyée. Vous recevrez votre code par SMS.';bc.disabled=true;};}
 }
 
 function go(h){location.hash=h}
